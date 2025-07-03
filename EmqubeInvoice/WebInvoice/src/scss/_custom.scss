@@ -1,0 +1,45 @@
+// Here you can add other styles
+.card{
+  padding-top:10px;
+}
+.padded-container{
+    padding:10px
+}
+
+.login {
+  height: 100vh;
+  display: table;
+  width: 420px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative; }
+  @media (max-width: 767px) {
+    .login {
+      padding-bottom: 60px;
+      padding-top: 40px; } }
+  @media (max-width: 480px) {
+    .login {
+      width: 100%;
+      height: auto;
+      display: block;
+      padding-bottom: 20px; } }
+  .login .login-wrap {
+    display: table-cell;
+    vertical-align: middle; }
+@media (max-width: 480px) {
+    .login .login-wrap {
+        display: block;
+    }
+}
+  .login .form-wrap {
+    background: #FFF;
+    padding: 15px 25px;
+    padding-bottom: 25px;
+    border: 1px solid #ccc; }
+  @media (max-width: 767px) {
+    .login p.company-info {
+      padding: 0 15px; } }
+  .login img {
+    display: block;
+    margin: 0 auto;
+    padding-bottom: 10px; }

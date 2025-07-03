@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9d653bc7acd944deb2341d1eea914742" Name="Diagram1" ZoomLevel="82">
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.AccountLedger" Width="1.5" PointX="15.75" PointY="7.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Address" Width="1.5" PointX="5.25" PointY="18.5" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.AppSetting" Width="1.5" PointX="5.75" PointY="2.875" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.BusinessDivision" Width="1.5" PointX="15.75" PointY="22.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Country" Width="1.5" PointX="0.75" PointY="18.875" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Currency" Width="1.5" PointX="10.5" PointY="24.5" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Customer" Width="1.5" PointX="12.75" PointY="12.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.CustomerAddress" Width="1.5" PointX="7.5" PointY="18.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.CustomerContactPerson" Width="1.5" PointX="15" PointY="14.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Employee" Width="1.5" PointX="15.75" PointY="18.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.MenuItem" Width="1.5" PointX="10.5" PointY="31.125" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.MenuRole" Width="1.5" PointX="12.75" PointY="26.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Message" Width="1.5" PointX="12.75" PointY="9.375" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Parameter" Width="1.5" PointX="10.5" PointY="11.125" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.ParameterType" Width="1.5" PointX="8.25" PointY="12.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Profile" Width="1.5" PointX="10.5" PointY="16.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Role" Width="1.5" PointX="10.5" PointY="27.875" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.SiteUser" Width="1.5" PointX="12.75" PointY="22.375" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.SiteUserActivity" Width="1.5" PointX="15" PointY="25.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.SiteUserActivityLog" Width="1.5" PointX="18" PointY="23.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.State" Width="1.5" PointX="3" PointY="18.625" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.TAXInvoice" Width="1.5" PointX="18" PointY="12.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.TAXInvoiceDetail" Width="1.5" PointX="20.25" PointY="15.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Template" Width="1.5" PointX="12.75" PointY="18.25" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.UOM" Width="1.5" PointX="15.75" PointY="29.875" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.VATCode" Width="1.5" PointX="15.75" PointY="33" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.GetTAXInvoice" Width="1.5" PointX="0.75" PointY="21.875" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.GetTAXInvoiceDetail" Width="1.5" PointX="2.75" PointY="7.875" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_AccountLedger_AccountLedger" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_AccountLedger" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Address_State" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_CompanyAddress_Address" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Profile_Address" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_BusinessDivision" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_State_Country" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Customer_Currency" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Currency" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Company_Parameter_CompanyType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Company_Parameter_IndustryType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Company_Profile" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_CompanyAddress_Company" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_CompanyContactPerson_Company" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Company" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_CompanyAddress_Parameter_AddressType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_CompanyContactPerson_Profile" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SalesExecutive_Parameter_Department" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SalesExecutive_Profile" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SalesExecutive_ProfileReporingTo" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_SalesExecutive" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_MenuItem_MenuItem" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_MenuRole_MenuItem" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_MenuRole_Parameter_Department" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_MenuRole_Role" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Message_Parameter_MessageType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Parameter_ParameterType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Profile_Parameter_UserType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SiteUserActivityLog_Parameter_LogType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Parameter_InvoiceType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Parameter_VATType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Template_Parameter_TemplateType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Profile_Profile_CreatedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Profile_Profile_ModifiedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SiteUser_Profile" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Profile_CreatedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_Profile_ModifiedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Template_Profile_CreatedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Template_Profile_ModifiedBy" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SiteUser_Role" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SiteUserActivity_SiteUser" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_SiteUserActivityLog_SiteUser" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_State_PlaceOfSupply" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_TAXInvoice" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoiceDetail_TAXInvoice" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoiceDetail_UOM" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoiceDetail_VATCode" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_UOM_UOM_ID" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.MetaData" Width="1.5" PointX="5.375" PointY="6.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.MetaDataDetail" Width="1.5" PointX="7.625" PointY="6" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.PaymentTerm" Width="1.5" PointX="15.75" PointY="11.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Product" Width="1.5" PointX="21" PointY="23.125" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.ProductCategory" Width="1.5" PointX="18.75" PointY="27.25" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_MetaDataDetail_MetaData" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Product_Parameter_ProductType" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoice_PaymentTerm" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Product_Parameter_UOM" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Product_ProductCategory" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_Product_VATCode" />
+        <AssociationConnector Association="EmqubeInvoiceModel.FK_TAXInvoiceDetail_Product" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.Quote" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.QuoteDetail" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="EmqubeInvoiceModel.NumberDictionary" Width="1.5" PointX="5.375" PointY="10.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

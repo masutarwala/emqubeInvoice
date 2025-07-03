@@ -1,0 +1,126 @@
+<header class="app-header navbar">
+    <button class="navbar-toggler mobile-sidebar-toggler hidden-lg-up" type="button">&#9776;</button>
+    <a class="navbar-brand" href="#"></a>
+    <ul class="nav navbar-nav hidden-md-down">
+        <li class="nav-item">
+            <a class="nav-link navbar-toggler sidebar-toggler" href="#">&#9776;</a>
+        </li>
+    </ul>
+</header>
+
+<div class="app-body">
+    <div class="sidebar">
+        <nav class="sidebar-nav">
+                <div class="user-info">
+                        <div class="container-fluid">
+                            <table class="user-details pull-left" style="margin: 10px;">
+                                <tr>
+                                    <td valign="middle">
+                                        <span class="pull-left">
+                                            <span class="user-name">{{userDetail.FirstName}} {{userDetail.LastName}}</span>
+                                            <span class="seperator">/</span>
+                                            <span class="role">{{userDetail.RoleName}}</span>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p class="login-details">
+                                    <span class="login-time" *ngIf="userDetail == null || userDetail.LastLogin==null"> NA</span><br/>
+                                <span class="login-time pull-left" *ngIf="userDetail.LastLogin!=null"> {{userDetail.LastLogin|datex:'DD/MM/YYYY hh:mm a'}}</span>
+                                   <span><a class="btn btn-primary btn-xs" href="javascript:void(0)" (click)="logOff()">Logout</a></span>
+                                   <span><a class="btn btn-primary btn-xs" href="javascript:void(0)" (click)="ChangePassword()">ChangePassword</a></span>
+                            </p>
+
+                        </div>
+                    </div>
+            <!-- <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/dashboard']"><i class="icon-speedometer"></i> Dashboard <span class="badge badge-info">NEW</span></a>
+                </li>
+
+
+                <li class="divider"></li>
+                <li class="nav-item nav-dropdown" routerLinkActive="open">
+                <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-note"></i> Invoice</a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item">
+                        <a class="nav-link" routerLinkActive="active" [routerLink]="['/createinvoice']"><i class="icon-note"></i> Create Invoice</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" routerLinkActive="active" [routerLink]="['/invoicelist']"><i class="icon-note"></i> Invoice List</a>
+                    </li>
+                </ul>
+                </li>
+
+                <li class="nav-item nav-dropdown" routerLinkActive="open">
+                <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-note"></i> Quotation</a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item">
+                        <a class="nav-link" routerLinkActive="active" [routerLink]="['/quotation/create-quotation']"><i class="icon-note"></i> Create Quotation</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" routerLinkActive="active" [routerLink]="['/quotation/quotationlist']"><i class="icon-note"></i> Quotation List</a>
+                    </li>
+                </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/employee']"><i class="icon-pie-chart"></i> Employee</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/customer']"><i class="icon-pie-chart"></i> Customers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/executive']"><i class="icon-pie-chart"></i> Executives</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/master',{id:'1',name:'Products'}]"><i class="icon-pie-chart"></i> Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/master',{id:'2',name:'Product Category'}]"><i class="icon-pie-chart"></i> Product Category</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/master',{id:'3',name:'Payment Term'}]"><i class="icon-pie-chart"></i> Payment Term</a>
+                </li>
+
+            </ul> -->
+
+
+
+            <ul class="nav">
+
+                    <li class="nav-item nav-dropdown" routerLinkActive="open" *ngFor="let item of menuList">
+                        <a *ngIf="item.Childmenu.length != 0" class="nav-link nav-dropdown-toggle" href="#"><i class="icon-note"></i> {{item.ParentMenu.MenuName}}</a>
+                        <!-- <a *ngIf="item.Childmenu.length == 0" class="nav-link" routerLinkActive="active" [routerLink]="[item.ParentMenu.PageUrl]" ><i class="icon-pie-chart"></i> {{item.ParentMenu.MenuName}}</a> -->
+                        <a *ngIf="item.Childmenu.length == 0" class="nav-link" routerLinkActive="active" (click)="onMenuClick(item.ParentMenu)" ><i class="icon-pie-chart"></i> {{item.ParentMenu.MenuName}}</a>
+                             <ul *ngIf="item.Childmenu.length != 0" class="nav-dropdown-items">
+                                 <li class="nav-item"  *ngFor="let itemchild of item.Childmenu">
+                                    <a class="nav-link" style="cursor:default !important;" routerLinkActive="active" (click)="onMenuClick(itemchild)"><i class="icon-note"></i> {{itemchild.MenuName}}</a>
+                                    </li>
+
+                            </ul>
+                    </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main content -->
+    <main class="main">
+
+        <!-- Breadcrumb -->
+        <ol class="breadcrumb">
+            <breadcrumbs></breadcrumbs>
+        </ol>
+
+        <div class="container-fluid">
+            <router-outlet></router-outlet>
+        </div>
+        <!-- /.conainer-fluid -->
+    </main>
+</div>
+
+<footer class="app-footer">
+ <!--   <a href="https://genesisui.com/demo/prime/bootstrap4-vue/#/dashboard">Prime</a> &copy; 2017 creativeLabs.
+    <span class="float-right">Powered by <a href="https://genesisui.com">GenesisUI</a>
+    </span> -->
+</footer>

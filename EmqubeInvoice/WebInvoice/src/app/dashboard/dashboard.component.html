@@ -1,0 +1,30 @@
+<div class="animated fadeIn">
+    
+    <div class="card">
+        <!-- <div class="card-header">
+          <strong>Ng2-select</strong>
+        </div>
+        <div class="card-block">
+          <ng-select
+            [items]="items"
+            (data)="refreshValue($event)"
+            (selected)="selected($event)"
+            (removed)="removed($event)"
+            placeholder="No city selected">
+          </ng-select>
+          <br/>-->
+          <!-- <pre class="alert alert-info">{{itemsToString(value)}}</pre> -->
+        <!-- </div>  -->
+
+
+        <div style="display: flex;flex-direction: row;float: left;text-align: center;">
+            <div id="reportsTabBox" style="margin: 6px" *ngFor="let parentMenu of menuAccessList">
+                <a href="#"  class="button" (click)="$event.preventDefault();sidePanelClick(parentMenu)" id="tab{{parentMenu.MenuId}}" 
+              >{{parentMenu.Name}}</a>
+            </div>
+    </div>
+          <div id="biReportTabContent" style="height: 100vh;width:100%;" >
+          </div>
+      </div>
+
+</div>

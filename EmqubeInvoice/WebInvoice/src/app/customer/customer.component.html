@@ -1,0 +1,338 @@
+<div class="animated fadeIn">
+   <div class="row">
+    <div id="mydiv" *ngIf="spinnerVisible == true" class="loader-div overlay" style="display: block;" >
+      <img src="../../assets/img/ui_loading_spinner_sm.gif" class="ajax-loader" />
+  </div>
+      <div class="card col-md-12">
+
+         <div class="row" style="padding: 5px 10px;">
+
+
+
+                  <div class="" style="width: 65%;"> <h5 class="title" >Customers</h5></div>
+
+
+                  <div class="" style="width: 35%;display: flex;">
+
+             <!-- <input type="file" style="border:1px solid rgba(0, 0, 0, 0.15);height: fit-content;" name="file"  class="form-group quater" onchange="angular.element(this).scope().loadFile(this.files)" />
+
+
+            <input type="button" style="padding: 0px 5px 0px 5px;" value="Import Data" class="btn btn-default form-group quater"
+            (click)="handleFile()" /> -->
+
+</div>
+
+
+
+         </div>
+         <div class="row">
+
+              <div class="input-group" style="padding: 2px 15px;">
+                    <span style="height: 70%;" class="input-group-addon" ><i class="fa fa-search"></i></span>
+                    <input type="text" style="max-width: 50%;max-height: 70%;margin-right: 30%" class="form-control" [(ngModel)]="filterQuery" placeholder="Search"/>
+                    <!-- <button data-toggle="modal"  style="margin-right:1px;" (click)="addNewItem(addCustomerModal,1)" class="btn btn-primary form-group quater col-sm-2" >Add Prospect</button> -->
+
+                     <button data-toggle="modal" (click)="addNewItem(addCustomerModal,2)" class="btn btn-primary form-group quater col-sm-2" >Add Customer/Prospect</button>
+
+                </div>
+              <div class="col-md-12">
+                  <div class="content table-responsive table-full-width">
+                     <table class="table table-striped" [mfData]="customerData | dataFilter : filterQuery : 'CustomerName'" #mf="mfDataTable" [mfRowsOnPage]="100">
+                        <thead>
+                           <tr>
+                              <th><mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="FirstName">Contact Person</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="CityName">City</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="CountryName">Country</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="Status">Status</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="Status">Prospect</mfDefaultSorter></th>
+                              <th></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr *ngFor="let item of mf.data">
+                                <td>{{item.CustomerName}}</td>
+                                <td>{{item.FirstName}} {{item.LastName}}</td>
+                                <td>{{item.CityName}}</td>
+                                <td>{{item.CountryName}}</td>
+                                <td>{{item.Status}}</td>
+                                <td>{{(item.IsProspect==true)?"Prospect":"Customer"}}</td>
+                                <td>
+                                    <button data-toggle="modal" (click)="editItem(addCustomerModal,item)" class="" >
+                                      <span class="glyphicons glyphicons-edit"></span>
+                                    </button>
+                                </td>
+                                <!--<td>
+                                      <button (click)="removeItemFromTable(item)" class="btn btn-danger">x</button>
+                                </td>-->
+
+                           </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                              <td colspan="12">
+                                    <mfBootstrapPaginator [rowsOnPageSet]="[100,150,200]"></mfBootstrapPaginator>
+                              </td>
+                        </tr>
+                        </tfoot>
+                     </table>
+
+               </div>
+            </div>
+         </div>
+      </div>
+
+
+      <div class="clearfix"></div>
+   </div>
+</div>
+
+<div bsModal id="addCustomerModal" #addCustomerModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"  [config]="{backdrop: 'static',  keyboard: false}" aria-labelledby="myModalLabel" aria-hidden="true" >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add Customer/Prospect</h4>
+        <button type="button" class="close" (click)="addCustomerModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;" id="" >
+
+          <div class="row">
+
+            <div class="col-md-4">
+                  <label>Is Individual</label>
+              <div class="form-group">
+
+                 <label class="switch">
+                     <input  name="IsIndividual" type="checkbox" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.IsIndividual">
+                     <span class="slider round"></span>
+                   </label>
+                 <!-- <select  name="IsIndividual" required  [(ngModel)]="modalData.IsIndividual"  class="form-control">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+              </select>  -->
+              </div>
+           </div>
+           <div class="col-md-4">
+               <label>Prospect</label>
+               <div class="form-group">
+
+                          <label class="switch">
+                           <input  name="IsActive" type="checkbox" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.IsProspect">
+                           <span class="slider round"></span>
+                         </label>
+
+
+               </div>
+            </div>
+            <div class="col-md-4">
+
+            </div>
+            <div class="col-md-4" >
+               <div class="form-group">
+                  <label>Customer Name <span  style="color:red">*</span></label>
+                  <input  name="custNameInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.CustomerName">
+               </div>
+            </div>
+
+
+            <div style="width: 80%;padding-left: 2%;"><b>Billing Address</b></div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Address <span  style="color:red">*</span></label>
+                <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.BillingAddress.Address">
+             </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>City</label>
+                <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.BillingAddress.CityName">
+             </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Zip</label>
+                <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.BillingAddress.Zipcode">
+             </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Country <span  style="color:red">*</span></label>
+                <select  name="State" required  [(ngModel)]="modalData.BillingAddress.CountryId"  class="form-control" (change)="getBillingState()">
+                <option value="0">Select Country</option>
+                <option *ngFor="let item of countryList" value= {{item.CountryId}}>
+                    {{item.CountryName}}
+                </option>
+            </select>
+             </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>State</label>
+                <select  name="State" required  [(ngModel)]="modalData.BillingAddress.StateId"  class="form-control">
+                <option value="0">Select State</option>
+                <option *ngFor="let item of billingStateList" value= {{item.StateId}}>
+                    {{item.StateName}}
+                </option>
+            </select>
+             </div>
+            </div>
+            <div class="col-md-4">
+                  <div class="form-group">
+                     <label>Currency<span  style="color:red">*</span></label>
+                     <select  name="currency" required  [(ngModel)]="modalData.CurrencyId"  class="form-control">
+                        <option value="null">Select Currency</option>
+                        <option *ngFor="let item of currencyList" value= {{item.CurrencyId}}>
+                            {{item.CurrencyName}}
+                        </option>
+                  </select>
+                  </div>
+               </div>
+            <br/>
+            <div style="width: 80%;padding-left: 2%;"><b>Contact Person</b></div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                   <label>Name<span  style="color:red">*</span></label>
+                   <input  name="custContactPerInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.FirstName">
+                </div>
+             </div>
+
+            <div class="col-md-4">
+               <div class="form-group">
+                  <label>Last Name</label>
+                  <input  name="custPhoneInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.LastName">
+               </div>
+            </div>
+
+            <div class="col-md-4">
+               <div class="form-group">
+                  <label>Designation</label>
+                  <input  name="custFaxInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.Designation">
+               </div>
+            </div>
+
+            <div class="col-md-4">
+               <div class="form-group">
+                  <label>Phone</label>
+                  <input  name="custMobileInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.Phone">
+               </div>
+            </div>
+
+            <div class="col-md-4">
+               <div class="form-group">
+                  <label>Email</label>
+                  <input  name="custEmailInput" type="email" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.Email">
+               </div>
+            </div>
+
+            <div class="col-md-4">
+               <div class="form-group">
+                  <label>Web</label>
+                  <input  name="custWebInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.Website">
+               </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                 <label>Status</label>
+                 <select  name="IsActive" required  [(ngModel)]="modalData.IsActive"  class="form-control">
+                  <option value="false">Inactive</option>
+                  <option value="true">Active</option>
+              </select>
+              </div>
+           </div>
+
+           <br/>
+
+           <div class="col-md-4" *ngIf="modalData.IsIndividual == false">
+               <div class="form-group">
+                  <label>Customer Code<span  style="color:red">*</span></label>
+                  <input  name="custAddressInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.CustomerCode">
+               </div>
+            </div>
+
+            <div class="col-md-4">
+                  <label>Registered</label>
+               <div class="form-group">
+
+                  <label class="switch">
+                        <input  name="custActiveInput" type="checkbox" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.VATEligible">
+                        <span class="slider round"></span>
+                      </label>
+
+
+               </div>
+            </div>
+            <div class="col-md-4" >
+              <div class="form-group" *ngIf = "modalData.VATEligible">
+                 <label>Tax No.<span  style="color:red">*</span></label>
+                 <input  name="custRemarkInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.VATNo">
+              </div>
+           </div>
+
+          <div style="width: 80%;padding-left: 2%;"><b>Shipping Address</b><br/>
+
+
+           <label>Same as billing address  </label>
+           <div class="form-group">
+           <label class="switch">
+               <input  name="custActiveInput" type="checkbox" class="form-control border-input" placeholder="" value="" [(ngModel)]="shippingAddress" (change)="onCheckBoxChange()" >
+               <span class="slider round"></span>
+             </label>
+            </div>
+            </div>
+            </div>
+
+
+        <div *ngIf="shippingAddress != true" style="width:100%!important"><div class="row">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>Address<span  style="color:red">*</span></label>
+            <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.ShippingAddress.Address">
+         </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>City</label>
+            <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.ShippingAddress.CityName">
+         </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>Zip</label>
+            <input  name="custActiveInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.ShippingAddress.Zipcode">
+         </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>Country</label>
+            <select  name="State" required  [(ngModel)]="modalData.ShippingAddress.CountryId"  class="form-control"  (change)="getShippingState()">
+            <option value="0">Select Country</option>
+            <option *ngFor="let item of countryList" value= {{item.CountryId}}>
+                {{item.CountryName}}
+            </option>
+        </select>
+         </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label>State</label>
+            <select  name="State" required  [(ngModel)]="modalData.ShippingAddress.StateId"  class="form-control">
+            <option value="0">Select State</option>
+            <option *ngFor="let item of shippingStateList" value= {{item.StateId}}>
+                {{item.StateName}}
+            </option>
+        </select>
+         </div>
+        </div>
+      </div>
+    </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="addCustomerModal.hide()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="addEditCustomer(addCustomerModal)">Save</button>
+      </div>
+   <!-- /.modal-content  </div>-->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

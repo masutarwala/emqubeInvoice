@@ -1,0 +1,195 @@
+<div class="animated fadeIn">
+    <div class="row">
+      <div id="mydiv" *ngIf="spinnerVisible == true" class="loader-div overlay" style="display: block;" >
+        <img src="../../assets/img/ui_loading_spinner_sm.gif" class="ajax-loader" />
+    </div>
+       <div class="card col-md-12">
+
+
+          <div class="row" style="padding: 5px 15px;">
+
+                   <h5 class="title col-sm-6" >Employees</h5>
+                   <div class="col-sm-4"></div>
+                   <button data-toggle="modal"  data-backdrop="static"  (click)="addNewItem(addUserModal)" class="btn btn-primary col-sm-2" >Add Employee</button>
+             </div>
+             <div class="form-group quater" id="filterByTask" style="width:230px;">
+                <!--<label class="control-label pull-left" for="byTask">By</label>-->
+
+
+
+                <!-- <input type="checkbox" checked data-toggle="toggle" data-on="Active" data-off="Inactive" (change)="filterEmployee()" [(ngModel)]=IsActive data-onstyle="success" data-offstyle="danger"> -->
+                <select  style="width: 238px;height: 40px;padding: 10px;" [(ngModel)]=IsActive (change)="filterEmployee()" aria-label="Font Style" >
+                    <option value=true>Active</option>
+                    <option value=false>Inactive</option>
+
+                  </select>
+                           </div>
+          <div class="row">
+             <div class="col-md-12">
+                   <div class="content table-responsive table-full-width">
+                      <table class="table table-striped" [mfData]="employeeFilterList" #mf="mfDataTable" [mfRowsOnPage]="10">
+                         <thead>
+                            <tr>
+                                <th><mfDefaultSorter by="FirstName">Name</mfDefaultSorter></th>
+                                <th><mfDefaultSorter by="DepartmentText">Department</mfDefaultSorter></th>
+                                <th>Email</th>
+                                <th>UserName</th>
+                                <th>UserStatus</th>
+                               <th></th>
+                            </tr>
+                         </thead>
+                         <tbody>
+                            <tr *ngFor="let row of employeeFilterList">
+                                 <td>{{row.FirstName}} {{row.LastName}}</td>
+                                 <td>{{row.DepartmentText}}</td>
+                                 <td>{{row.Email}}</td>
+                                 <td>{{row.UserName}}</td>
+                                 <td>{{row.IsActive==true?"Active":"Inactive"}}</td>
+                                 <!-- <td>{{row.Phone}}</td> -->
+                                 <td>
+                                     <button data-toggle="modal"   data-backdrop="static" (click)="editItem(addUserModal,row)" class="" >
+                                       <span class="glyphicons glyphicons-edit"></span>
+                                       </button>
+                                 </td>
+                            </tr>
+                         </tbody>
+                         <tfoot>
+                            <tr>
+                                  <td colspan="12">
+                                        <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                                  </td>
+                            </tr>
+                            </tfoot>
+                      </table>
+                </div>
+             </div>
+          </div>
+       </div>
+
+
+       <div class="clearfix"></div>
+    </div>
+ </div>
+
+ <div bsModal id="addUserModal" #addUserModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" [config]="{backdrop: 'static',  keyboard: false}"  aria-hidden="true">
+   <div class="modal-dialog" role="document">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h4 class="modal-title">Add Employee</h4>
+         <button type="button" class="close" (click)="addUserModal.hide()" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+         </button>
+       </div>
+       <div class="modal-body">
+
+        <form id="metaDataForm" #metaDataForm="ngForm" name="metaDataForm">
+          <div  class="row" style="margin-bottom:10px">
+              <label class="col-md-4">Name <span style="color:red">*</span></label>
+              <input type="text" name="firstName" [(ngModel)]="modalData.FirstName"  class="form-control col-md-6">
+          </div>
+          <div  class="row" style="margin-bottom:10px">
+            <label class="col-md-4">Last Name <span style="color:red">*</span></label>
+            <input name="lastName" [(ngModel)]="modalData.LastName"  class="form-control col-md-6">
+        </div>
+        <div  class="row" style="margin-bottom:10px">
+          <label class="col-md-4">Designation </label>
+          <input class="form-control col-md-6" name="designation" [(ngModel)]="modalData.Designation" >
+      </div>
+        <div  class="row" style="margin-bottom:10px">
+          <label class="col-md-4">Email <span style="color:red">*</span></label>
+          <input type="email" class="form-control col-md-6" name="email" [(ngModel)]="modalData.Email" >
+      </div>
+      <!-- <div  class="row" style="margin-bottom:10px">
+        <label class="col-md-4">Phone </label>
+        <input class="form-control col-md-6" name="phone" [(ngModel)]="modalData.Phone" >
+    </div>   -->
+    <div  class="row" style="margin-bottom:10px">
+      <label class="col-md-4">User Type <span style="color:red">*</span></label>
+      <select class="form-control col-md-6"  name="usertype" [(ngModel)]="modalData.UserTypeValue" >
+          <option value="null">Select</option>
+          <option *ngFor="let item of userTypeList" value= {{item.ParameterValue}}>
+              {{item.Text}}
+          </option>
+      </select>
+  </div>
+
+  <div  class="row" style="margin-bottom:10px">
+    <label class="col-md-4">Department </label>
+    <select class="form-control col-md-6" name="department" [(ngModel)]="modalData.DepartmentValue" >
+      <option value="null">Select</option>
+      <option *ngFor="let item of departmentList" value= {{item.ParameterValue}} >
+          {{item.Text}}
+      </option>
+  </select>
+</div>
+<div class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Site Access </label> <!--class="form-control col-md-6"-->
+  <input  type="checkbox" name="siteaccess" [(ngModel)]="modalData.SiteAccess" >
+</div>
+<div *ngIf="modalData.SiteAccess" class="row" style="margin-bottom:10px">
+  <label class="col-md-4">UserName<span style="color:red">*</span></label>
+  <input class="form-control col-md-6"name="UserName" [(ngModel)]="modalData.UserName" >
+</div>
+<div *ngIf="modalData.SiteAccess" class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Password<span style="color:red">*</span></label>
+  <input type="password" class="form-control col-md-6"name="Password"  [(ngModel)]="modalData.Password" >
+</div>
+<div  *ngIf="modalData.SiteAccess" class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Role<span style="color:red">*</span></label>
+  <select class="form-control col-md-6"   name="role" [(ngModel)]="modalData.RoleId" >
+    <option value=null>Select</option>
+    <option *ngFor="let item of roleList" value= {{item.RoleId}} >
+        {{item.RoleName}}
+    </option>
+</select>
+</div>
+
+<div  *ngIf="modalData.SiteAccess" class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Status<span style="color:red">*</span></label>
+<select  name="IsActive" required  [(ngModel)]="modalData.IsActive"  class="form-control col-md-6">
+  <option value=null>Select</option>
+  <option value=false>Inactive</option>
+  <option value=true>Active</option>
+</select>
+</div>
+<!-- <div  class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Address</label>
+  <input class="form-control col-md-6"name="address" [(ngModel)]="modalData.Address" >
+</div>
+
+<div  class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Country<span style="color:red">*</span></label>
+  <select  name="State" required  [(ngModel)]="modalData.CountryId"  class="form-control col-md-6" (change)="getStateList()">
+    <option value="null">Select Country</option>
+    <option *ngFor="let item of countryList" value= {{item.CountryId}}>
+        {{item.CountryName}}
+    </option>
+</select>
+</div>
+<div  class="row" style="margin-bottom:10px">
+  <label class="col-md-4">State <span style="color:red">*</span></label>
+  <select  name="State" required  [(ngModel)]="modalData.StateId"  class="form-control col-md-6">
+    <option value="null">Select State</option>
+    <option *ngFor="let item of stateList" value= {{item.StateId}}>
+        {{item.StateName}}
+    </option>
+</select>
+</div>
+<div  class="row" style="margin-bottom:10px">
+  <label class="col-md-4">City <span style="color:red">*</span></label>
+  <input class="form-control col-md-6" name="city" [(ngModel)]="modalData.CityName" >
+</div>
+<div  class="row" style="margin-bottom:10px">
+  <label class="col-md-4">Zip Code <span style="color:red">*</span></label>
+  <input class="form-control col-md-6" name="Zipcode" [(ngModel)]="modalData.Zipcode">
+</div> -->
+        </form>
+
+       </div>
+       <div class="modal-footer">
+         <button type="button" class="btn btn-secondary" (click)="addUserModal.hide()">Close</button>
+         <button type="button" class="btn btn-primary" (click)="addEditEmployee(addUserModal)">Save</button>
+       </div>
+     </div><!-- /.modal-content -->
+   </div><!-- /.modal-dialog -->
+ </div><!-- /.modal -->

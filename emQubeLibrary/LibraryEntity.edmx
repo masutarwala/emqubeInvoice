@@ -1,0 +1,1459 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VATXInvoiceModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Address">
+          <Key>
+            <PropertyRef Name="AddressId" />
+          </Key>
+          <Property Name="AddressId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Address" Type="varchar" MaxLength="1000" Nullable="false" />
+          <Property Name="CityName" Type="varchar" MaxLength="100" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="Zipcode" Type="varchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="CountryId" />
+          </Key>
+          <Property Name="CountryId" Type="smallint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CountryName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="CountryCode" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="CountryShortName" Type="char" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MenuItem">
+          <Key>
+            <PropertyRef Name="MenuItemId" />
+          </Key>
+          <Property Name="MenuItemId" Type="smallint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MenuName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="MenuParentId" Type="smallint" />
+          <Property Name="MenuOrder" Type="smallint" />
+          <Property Name="CssClass" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="bit" />
+        </EntityType>
+        <EntityType Name="MenuRole">
+          <Key>
+            <PropertyRef Name="MenuRoleId" />
+          </Key>
+          <Property Name="MenuRoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleId" Type="tinyint" />
+          <Property Name="MenuId" Type="smallint" />
+          <Property Name="PageUrl" Type="varchar" MaxLength="350" />
+          <Property Name="RightView" Type="bit" />
+          <Property Name="RightCreate" Type="bit" />
+          <Property Name="RightEdit" Type="bit" />
+          <Property Name="RightDelete" Type="bit" />
+          <Property Name="DepartmentId" Type="smallint" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="MsgId" />
+          </Key>
+          <Property Name="MsgId" Type="int" Nullable="false" />
+          <Property Name="ErrorMessageText" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DescriptionText" Type="varchar" MaxLength="1000" />
+          <Property Name="MessageTypeId" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Parameter">
+          <Key>
+            <PropertyRef Name="ParameterId" />
+          </Key>
+          <Property Name="ParameterId" Type="smallint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ParameterTypeId" Type="smallint" Nullable="false" />
+          <Property Name="Text" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="ParameterValue" Type="int" Nullable="false" />
+          <Property Name="DisplayOrder" Type="tinyint" Nullable="false" />
+          <Property Name="Visibility" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ParameterType">
+          <Key>
+            <PropertyRef Name="ParameterTypeId" />
+          </Key>
+          <Property Name="ParameterTypeId" Type="smallint" Nullable="false" />
+          <Property Name="ParameterTypeText" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PaymentTerm">
+          <Key>
+            <PropertyRef Name="PaymentTermId" />
+          </Key>
+          <Property Name="PaymentTermId" Type="smallint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NoOfDays" Type="tinyint" Nullable="false" />
+          <Property Name="Visibility" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Profile">
+          <Key>
+            <PropertyRef Name="ProfileId" />
+          </Key>
+          <Property Name="ProfileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="LastName" Type="varchar" MaxLength="100" />
+          <Property Name="Designation" Type="varchar" MaxLength="150" />
+          <Property Name="Email" Type="varchar" MaxLength="150" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" />
+          <Property Name="AddressId" Type="int" />
+          <Property Name="UserType" Type="smallint" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="ModiifedBy" Type="int" />
+          <Property Name="ModifiedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="tinyint" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SiteUser">
+          <Key>
+            <PropertyRef Name="SiteUserId" />
+          </Key>
+          <Property Name="SiteUserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProfileId" Type="int" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="RoleId" Type="tinyint" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SiteUserActivity">
+          <Key>
+            <PropertyRef Name="SiteUserActivityId" />
+          </Key>
+          <Property Name="SiteUserActivityId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SiteUserId" Type="int" Nullable="false" />
+          <Property Name="LastLogin" Type="datetime" Nullable="false" />
+          <Property Name="LastIPUsed" Type="nvarchar" MaxLength="50" />
+          <Property Name="PasswodChanged" Type="datetime" />
+          <Property Name="IsPasswordReset" Type="bit" Nullable="false" />
+          <Property Name="FailedLoginAttemptCount" Type="int" Nullable="false" />
+          <Property Name="IsUserLocked" Type="bit" Nullable="false" />
+          <Property Name="FailedLoginAttemptDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SiteUserActivityLog">
+          <Key>
+            <PropertyRef Name="SiteUserActivityLogId" />
+          </Key>
+          <Property Name="SiteUserActivityLogId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="LogDate" Type="datetime" Nullable="false" />
+          <Property Name="SiteUserId" Type="int" Nullable="false" />
+          <Property Name="LogType" Type="smallint" />
+          <Property Name="LogRef" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="State">
+          <Key>
+            <PropertyRef Name="StateId" />
+          </Key>
+          <Property Name="StateId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CountryId" Type="smallint" Nullable="false" />
+          <Property Name="StateName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="StateCode" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Template">
+          <Key>
+            <PropertyRef Name="TemplateId" />
+          </Key>
+          <Property Name="TemplateId" Type="tinyint" Nullable="false" />
+          <Property Name="TemplateContent" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="EmailSubject" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="int" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="TemplateName" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="TemplateTypeId" Type="smallint" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Address_State">
+          <End Role="State" Type="Self.State" Multiplicity="0..1" />
+          <End Role="Address" Type="Self.Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="StateId" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuItem_MenuItem">
+          <End Role="MenuItem" Type="Self.MenuItem" Multiplicity="0..1" />
+          <End Role="MenuItem1" Type="Self.MenuItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MenuItem">
+              <PropertyRef Name="MenuItemId" />
+            </Principal>
+            <Dependent Role="MenuItem1">
+              <PropertyRef Name="MenuParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuRole_MenuItem">
+          <End Role="MenuItem" Type="Self.MenuItem" Multiplicity="0..1" />
+          <End Role="MenuRole" Type="Self.MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MenuItem">
+              <PropertyRef Name="MenuItemId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="MenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuRole_Parameter_Department">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="0..1" />
+          <End Role="MenuRole" Type="Self.MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="DepartmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuRole_Role">
+          <End Role="Role" Type="Self.Role" Multiplicity="0..1" />
+          <End Role="MenuRole" Type="Self.MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Message_Parameter_MessageType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="1" />
+          <End Role="Message" Type="Self.Message" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Message">
+              <PropertyRef Name="MessageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Parameter_ParameterType">
+          <End Role="ParameterType" Type="Self.ParameterType" Multiplicity="1" />
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ParameterType">
+              <PropertyRef Name="ParameterTypeId" />
+            </Principal>
+            <Dependent Role="Parameter">
+              <PropertyRef Name="ParameterTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Address">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="AddressId" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="AddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Parameter_UserType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="UserType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Profile_CreatedBy">
+          <End Role="Profile" Type="Self.Profile" Multiplicity="0..1" />
+          <End Role="Profile1" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Profile1">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Profile_ModifiedBy">
+          <End Role="Profile" Type="Self.Profile" Multiplicity="0..1" />
+          <End Role="Profile1" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Profile1">
+              <PropertyRef Name="ModiifedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUser_Profile">
+          <End Role="Profile" Type="Self.Profile" Multiplicity="1" />
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="SiteUser">
+              <PropertyRef Name="ProfileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUser_Role">
+          <End Role="Role" Type="Self.Role" Multiplicity="1" />
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="SiteUser">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivity_SiteUser">
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="1" />
+          <End Role="SiteUserActivity" Type="Self.SiteUserActivity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteUser">
+              <PropertyRef Name="SiteUserId" />
+            </Principal>
+            <Dependent Role="SiteUserActivity">
+              <PropertyRef Name="SiteUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivityLog_Parameter_LogType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="0..1" />
+          <End Role="SiteUserActivityLog" Type="Self.SiteUserActivityLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="SiteUserActivityLog">
+              <PropertyRef Name="LogType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivityLog_SiteUser">
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="1" />
+          <End Role="SiteUserActivityLog" Type="Self.SiteUserActivityLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteUser">
+              <PropertyRef Name="SiteUserId" />
+            </Principal>
+            <Dependent Role="SiteUserActivityLog">
+              <PropertyRef Name="SiteUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_State_Country">
+          <End Role="Country" Type="Self.Country" Multiplicity="1" />
+          <End Role="State" Type="Self.State" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="CountryId" />
+            </Principal>
+            <Dependent Role="State">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Parameter_TemplateType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="1" />
+          <End Role="Template" Type="Self.Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="TemplateTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Profile_CreatedBy">
+          <End Role="Profile" Type="Self.Profile" Multiplicity="1" />
+          <End Role="Template" Type="Self.Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Profile_ModifiedBy">
+          <End Role="Profile" Type="Self.Profile" Multiplicity="0..1" />
+          <End Role="Template" Type="Self.Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="ModifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="GetLoginDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="Password" Type="varchar" Mode="In" />
+          <Parameter Name="IPAddress" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetMessage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MsgId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetProfile" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ProfileId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetSiteUserMenu" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="SiteUserRoleId" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="VATXInvoiceModelStoreContainer">
+          <EntitySet Name="Address" EntityType="Self.Address" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MenuItem" EntityType="Self.MenuItem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MenuRole" EntityType="Self.MenuRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Message" EntityType="Self.Message" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Parameter" EntityType="Self.Parameter" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ParameterType" EntityType="Self.ParameterType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentTerm" EntityType="Self.PaymentTerm" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Profile" EntityType="Self.Profile" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteUser" EntityType="Self.SiteUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteUserActivity" EntityType="Self.SiteUserActivity" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteUserActivityLog" EntityType="Self.SiteUserActivityLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="State" EntityType="Self.State" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Template" EntityType="Self.Template" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Address_State" Association="Self.FK_Address_State">
+            <End Role="State" EntitySet="State" />
+            <End Role="Address" EntitySet="Address" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuItem_MenuItem" Association="Self.FK_MenuItem_MenuItem">
+            <End Role="MenuItem" EntitySet="MenuItem" />
+            <End Role="MenuItem1" EntitySet="MenuItem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuRole_MenuItem" Association="Self.FK_MenuRole_MenuItem">
+            <End Role="MenuItem" EntitySet="MenuItem" />
+            <End Role="MenuRole" EntitySet="MenuRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuRole_Parameter_Department" Association="Self.FK_MenuRole_Parameter_Department">
+            <End Role="Parameter" EntitySet="Parameter" />
+            <End Role="MenuRole" EntitySet="MenuRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuRole_Role" Association="Self.FK_MenuRole_Role">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="MenuRole" EntitySet="MenuRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Message_Parameter_MessageType" Association="Self.FK_Message_Parameter_MessageType">
+            <End Role="Parameter" EntitySet="Parameter" />
+            <End Role="Message" EntitySet="Message" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Parameter_ParameterType" Association="Self.FK_Parameter_ParameterType">
+            <End Role="ParameterType" EntitySet="ParameterType" />
+            <End Role="Parameter" EntitySet="Parameter" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Address" Association="Self.FK_Profile_Address">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Parameter_UserType" Association="Self.FK_Profile_Parameter_UserType">
+            <End Role="Parameter" EntitySet="Parameter" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Profile_CreatedBy" Association="Self.FK_Profile_Profile_CreatedBy">
+            <End Role="Profile" EntitySet="Profile" />
+            <End Role="Profile1" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Profile_ModifiedBy" Association="Self.FK_Profile_Profile_ModifiedBy">
+            <End Role="Profile" EntitySet="Profile" />
+            <End Role="Profile1" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUser_Profile" Association="Self.FK_SiteUser_Profile">
+            <End Role="Profile" EntitySet="Profile" />
+            <End Role="SiteUser" EntitySet="SiteUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUser_Role" Association="Self.FK_SiteUser_Role">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="SiteUser" EntitySet="SiteUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivity_SiteUser" Association="Self.FK_SiteUserActivity_SiteUser">
+            <End Role="SiteUser" EntitySet="SiteUser" />
+            <End Role="SiteUserActivity" EntitySet="SiteUserActivity" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivityLog_Parameter_LogType" Association="Self.FK_SiteUserActivityLog_Parameter_LogType">
+            <End Role="Parameter" EntitySet="Parameter" />
+            <End Role="SiteUserActivityLog" EntitySet="SiteUserActivityLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivityLog_SiteUser" Association="Self.FK_SiteUserActivityLog_SiteUser">
+            <End Role="SiteUser" EntitySet="SiteUser" />
+            <End Role="SiteUserActivityLog" EntitySet="SiteUserActivityLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_State_Country" Association="Self.FK_State_Country">
+            <End Role="Country" EntitySet="Country" />
+            <End Role="State" EntitySet="State" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Parameter_TemplateType" Association="Self.FK_Template_Parameter_TemplateType">
+            <End Role="Parameter" EntitySet="Parameter" />
+            <End Role="Template" EntitySet="Template" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Profile_CreatedBy" Association="Self.FK_Template_Profile_CreatedBy">
+            <End Role="Profile" EntitySet="Profile" />
+            <End Role="Template" EntitySet="Template" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Profile_ModifiedBy" Association="Self.FK_Template_Profile_ModifiedBy">
+            <End Role="Profile" EntitySet="Profile" />
+            <End Role="Template" EntitySet="Template" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VATXInvoiceModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Address">
+          <Key>
+            <PropertyRef Name="AddressId" />
+          </Key>
+          <Property Name="AddressId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Address1" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CityName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="Zipcode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="State" Relationship="Self.FK_Address_State" FromRole="Address" ToRole="State" />
+          <NavigationProperty Name="Profiles" Relationship="VATXInvoiceModel.FK_Profile_Address" FromRole="Address" ToRole="Profile" />
+        </EntityType>
+        <EntityType Name="MenuItem">
+          <Key>
+            <PropertyRef Name="MenuItemId" />
+          </Key>
+          <Property Name="MenuItemId" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MenuName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MenuParentId" Type="Int16" />
+          <Property Name="MenuOrder" Type="Int16" />
+          <Property Name="CssClass" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Boolean" />
+          <NavigationProperty Name="MenuItem1" Relationship="Self.FK_MenuItem_MenuItem" FromRole="MenuItem" ToRole="MenuItem1" />
+          <NavigationProperty Name="MenuItem2" Relationship="Self.FK_MenuItem_MenuItem" FromRole="MenuItem1" ToRole="MenuItem" />
+          <NavigationProperty Name="MenuRoles" Relationship="Self.FK_MenuRole_MenuItem" FromRole="MenuItem" ToRole="MenuRole" />
+        </EntityType>
+        <EntityType Name="MenuRole">
+          <Key>
+            <PropertyRef Name="MenuRoleId" />
+          </Key>
+          <Property Name="MenuRoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleId" Type="Byte" />
+          <Property Name="MenuId" Type="Int16" />
+          <Property Name="PageUrl" Type="String" MaxLength="350" FixedLength="false" Unicode="false" />
+          <Property Name="RightView" Type="Boolean" />
+          <Property Name="RightCreate" Type="Boolean" />
+          <Property Name="RightEdit" Type="Boolean" />
+          <Property Name="RightDelete" Type="Boolean" />
+          <NavigationProperty Name="MenuItem" Relationship="Self.FK_MenuRole_MenuItem" FromRole="MenuRole" ToRole="MenuItem" />
+          <NavigationProperty Name="Role" Relationship="VATXInvoiceModel.FK_MenuRole_Role" FromRole="MenuRole" ToRole="Role" />
+          <Property Name="DepartmentId" Type="Int16" />
+          <NavigationProperty Name="Parameter" Relationship="VATXInvoiceModel.FK_MenuRole_Parameter_Department" FromRole="MenuRole" ToRole="Parameter" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="MsgId" />
+          </Key>
+          <Property Name="MsgId" Type="Int32" Nullable="false" />
+          <Property Name="ErrorMessageText" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescriptionText" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="MessageTypeId" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="Parameter" Relationship="Self.FK_Message_Parameter_MessageType" FromRole="Message" ToRole="Parameter" />
+        </EntityType>
+        <EntityType Name="Parameter">
+          <Key>
+            <PropertyRef Name="ParameterId" />
+          </Key>
+          <Property Name="ParameterId" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ParameterTypeId" Type="Int16" Nullable="false" />
+          <Property Name="Text" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ParameterValue" Type="Int32" Nullable="false" />
+          <Property Name="DisplayOrder" Type="Byte" Nullable="false" />
+          <Property Name="Visibility" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Messages" Relationship="Self.FK_Message_Parameter_MessageType" FromRole="Parameter" ToRole="Message" />
+          <NavigationProperty Name="ParameterType" Relationship="Self.FK_Parameter_ParameterType" FromRole="Parameter" ToRole="ParameterType" />
+          <NavigationProperty Name="SiteUserActivityLogs" Relationship="Self.FK_SiteUserActivityLog_Parameter_LogType" FromRole="Parameter" ToRole="SiteUserActivityLog" />
+          <NavigationProperty Name="Templates" Relationship="Self.FK_Template_Parameter_TemplateType" FromRole="Parameter" ToRole="Template" />
+          <NavigationProperty Name="MenuRoles" Relationship="VATXInvoiceModel.FK_MenuRole_Parameter_Department" FromRole="Parameter" ToRole="MenuRole" />
+          <NavigationProperty Name="Profiles" Relationship="VATXInvoiceModel.FK_Profile_Parameter_UserType" FromRole="Parameter" ToRole="Profile" />
+        </EntityType>
+        <EntityType Name="ParameterType">
+          <Key>
+            <PropertyRef Name="ParameterTypeId" />
+          </Key>
+          <Property Name="ParameterTypeId" Type="Int16" Nullable="false" />
+          <Property Name="ParameterTypeText" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Parameters" Relationship="Self.FK_Parameter_ParameterType" FromRole="ParameterType" ToRole="Parameter" />
+        </EntityType>
+        <EntityType Name="SiteUser">
+          <Key>
+            <PropertyRef Name="SiteUserId" />
+          </Key>
+          <Property Name="SiteUserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProfileId" Type="Int32" Nullable="false" />
+          <Property Name="UserName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RoleId" Type="Byte" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="SiteUserActivities" Relationship="Self.FK_SiteUserActivity_SiteUser" FromRole="SiteUser" ToRole="SiteUserActivity" />
+          <NavigationProperty Name="SiteUserActivityLogs" Relationship="Self.FK_SiteUserActivityLog_SiteUser" FromRole="SiteUser" ToRole="SiteUserActivityLog" />
+          <NavigationProperty Name="Role" Relationship="VATXInvoiceModel.FK_SiteUser_Role" FromRole="SiteUser" ToRole="Role" />
+          <NavigationProperty Name="Profile" Relationship="VATXInvoiceModel.FK_SiteUser_Profile" FromRole="SiteUser" ToRole="Profile" />
+        </EntityType>
+        <EntityType Name="SiteUserActivity">
+          <Key>
+            <PropertyRef Name="SiteUserActivityId" />
+          </Key>
+          <Property Name="SiteUserActivityId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SiteUserId" Type="Int32" Nullable="false" />
+          <Property Name="LastLogin" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LastIPUsed" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PasswodChanged" Type="DateTime" Precision="3" />
+          <Property Name="IsPasswordReset" Type="Boolean" Nullable="false" />
+          <Property Name="FailedLoginAttemptCount" Type="Int32" Nullable="false" />
+          <Property Name="IsUserLocked" Type="Boolean" Nullable="false" />
+          <Property Name="FailedLoginAttemptDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="SiteUser" Relationship="Self.FK_SiteUserActivity_SiteUser" FromRole="SiteUserActivity" ToRole="SiteUser" />
+        </EntityType>
+        <EntityType Name="SiteUserActivityLog">
+          <Key>
+            <PropertyRef Name="SiteUserActivityLogId" />
+          </Key>
+          <Property Name="SiteUserActivityLogId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IPAddress" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LogDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SiteUserId" Type="Int32" Nullable="false" />
+          <Property Name="LogType" Type="Int16" />
+          <Property Name="LogRef" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Parameter" Relationship="Self.FK_SiteUserActivityLog_Parameter_LogType" FromRole="SiteUserActivityLog" ToRole="Parameter" />
+          <NavigationProperty Name="SiteUser" Relationship="Self.FK_SiteUserActivityLog_SiteUser" FromRole="SiteUserActivityLog" ToRole="SiteUser" />
+        </EntityType>
+        <EntityType Name="State">
+          <Key>
+            <PropertyRef Name="StateId" />
+          </Key>
+          <Property Name="StateId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CountryId" Type="Int16" Nullable="false" />
+          <Property Name="StateName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="StateCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Addresses" Relationship="Self.FK_Address_State" FromRole="State" ToRole="Address" />
+          <NavigationProperty Name="Country" Relationship="VATXInvoiceModel.FK_State_Country" FromRole="State" ToRole="Country" />
+        </EntityType>
+        <EntityType Name="Template">
+          <Key>
+            <PropertyRef Name="TemplateId" />
+          </Key>
+          <Property Name="TemplateId" Type="Byte" Nullable="false" />
+          <Property Name="TemplateContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EmailSubject" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="Int32" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="TemplateName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TemplateTypeId" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="Parameter" Relationship="Self.FK_Template_Parameter_TemplateType" FromRole="Template" ToRole="Parameter" />
+          <NavigationProperty Name="Profile" Relationship="VATXInvoiceModel.FK_Template_Profile_CreatedBy" FromRole="Template" ToRole="Profile" />
+          <NavigationProperty Name="Profile1" Relationship="VATXInvoiceModel.FK_Template_Profile_ModifiedBy" FromRole="Template" ToRole="Profile" />
+          </EntityType>
+        <Association Name="FK_Address_State">
+          <End Role="State" Type="Self.State" Multiplicity="0..1" />
+          <End Role="Address" Type="Self.Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="StateId" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuItem_MenuItem">
+          <End Role="MenuItem" Type="Self.MenuItem" Multiplicity="0..1" />
+          <End Role="MenuItem1" Type="Self.MenuItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MenuItem">
+              <PropertyRef Name="MenuItemId" />
+            </Principal>
+            <Dependent Role="MenuItem1">
+              <PropertyRef Name="MenuParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuRole_MenuItem">
+          <End Role="MenuItem" Type="Self.MenuItem" Multiplicity="0..1" />
+          <End Role="MenuRole" Type="Self.MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MenuItem">
+              <PropertyRef Name="MenuItemId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="MenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Message_Parameter_MessageType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="1" />
+          <End Role="Message" Type="Self.Message" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Message">
+              <PropertyRef Name="MessageTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Parameter_ParameterType">
+          <End Role="ParameterType" Type="Self.ParameterType" Multiplicity="1" />
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ParameterType">
+              <PropertyRef Name="ParameterTypeId" />
+            </Principal>
+            <Dependent Role="Parameter">
+              <PropertyRef Name="ParameterTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivityLog_Parameter_LogType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="0..1" />
+          <End Role="SiteUserActivityLog" Type="Self.SiteUserActivityLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="SiteUserActivityLog">
+              <PropertyRef Name="LogType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Parameter_TemplateType">
+          <End Role="Parameter" Type="Self.Parameter" Multiplicity="1" />
+          <End Role="Template" Type="Self.Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="TemplateTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivity_SiteUser">
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="1" />
+          <End Role="SiteUserActivity" Type="Self.SiteUserActivity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteUser">
+              <PropertyRef Name="SiteUserId" />
+            </Principal>
+            <Dependent Role="SiteUserActivity">
+              <PropertyRef Name="SiteUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUserActivityLog_SiteUser">
+          <End Role="SiteUser" Type="Self.SiteUser" Multiplicity="1" />
+          <End Role="SiteUserActivityLog" Type="Self.SiteUserActivityLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteUser">
+              <PropertyRef Name="SiteUserId" />
+            </Principal>
+            <Dependent Role="SiteUserActivityLog">
+              <PropertyRef Name="SiteUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VATXInvoiceEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Addresses" EntityType="Self.Address" />
+          <EntitySet Name="MenuItems" EntityType="Self.MenuItem" />
+          <EntitySet Name="MenuRoles" EntityType="Self.MenuRole" />
+          <EntitySet Name="Messages" EntityType="Self.Message" />
+          <EntitySet Name="Parameters" EntityType="Self.Parameter" />
+          <EntitySet Name="ParameterTypes" EntityType="Self.ParameterType" />
+          <EntitySet Name="SiteUsers" EntityType="Self.SiteUser" />
+          <EntitySet Name="SiteUserActivities" EntityType="Self.SiteUserActivity" />
+          <EntitySet Name="SiteUserActivityLogs" EntityType="Self.SiteUserActivityLog" />
+          <EntitySet Name="States" EntityType="Self.State" />
+          <EntitySet Name="Templates" EntityType="Self.Template" />
+          <AssociationSet Name="FK_Address_State" Association="Self.FK_Address_State">
+            <End Role="State" EntitySet="States" />
+            <End Role="Address" EntitySet="Addresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuItem_MenuItem" Association="Self.FK_MenuItem_MenuItem">
+            <End Role="MenuItem" EntitySet="MenuItems" />
+            <End Role="MenuItem1" EntitySet="MenuItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuRole_MenuItem" Association="Self.FK_MenuRole_MenuItem">
+            <End Role="MenuItem" EntitySet="MenuItems" />
+            <End Role="MenuRole" EntitySet="MenuRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Message_Parameter_MessageType" Association="Self.FK_Message_Parameter_MessageType">
+            <End Role="Parameter" EntitySet="Parameters" />
+            <End Role="Message" EntitySet="Messages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Parameter_ParameterType" Association="Self.FK_Parameter_ParameterType">
+            <End Role="ParameterType" EntitySet="ParameterTypes" />
+            <End Role="Parameter" EntitySet="Parameters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivityLog_Parameter_LogType" Association="Self.FK_SiteUserActivityLog_Parameter_LogType">
+            <End Role="Parameter" EntitySet="Parameters" />
+            <End Role="SiteUserActivityLog" EntitySet="SiteUserActivityLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Parameter_TemplateType" Association="Self.FK_Template_Parameter_TemplateType">
+            <End Role="Parameter" EntitySet="Parameters" />
+            <End Role="Template" EntitySet="Templates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivity_SiteUser" Association="Self.FK_SiteUserActivity_SiteUser">
+            <End Role="SiteUser" EntitySet="SiteUsers" />
+            <End Role="SiteUserActivity" EntitySet="SiteUserActivities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUserActivityLog_SiteUser" Association="Self.FK_SiteUserActivityLog_SiteUser">
+            <End Role="SiteUser" EntitySet="SiteUsers" />
+            <End Role="SiteUserActivityLog" EntitySet="SiteUserActivityLogs" />
+          </AssociationSet>
+          <EntitySet Name="Countries" EntityType="VATXInvoiceModel.Country" />
+          <AssociationSet Name="FK_State_Country" Association="VATXInvoiceModel.FK_State_Country">
+            <End Role="Country" EntitySet="Countries" />
+            <End Role="State" EntitySet="States" />
+          </AssociationSet>
+          <FunctionImport Name="GetMessage" ReturnType="Collection(VATXInvoiceModel.GetMessage_Result)">
+          <Parameter Name="MsgId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetLoginDetails" ReturnType="Collection(VATXInvoiceModel.GetLoginDetails_Result)">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="Password" Mode="In" Type="String" />
+            <Parameter Name="IPAddress" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetProfile" ReturnType="Collection(VATXInvoiceModel.GetProfile_Result)">
+          <Parameter Name="ProfileId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetSiteUserMenu" ReturnType="Collection(VATXInvoiceModel.GetSiteUserMenu_Result)">
+          <Parameter Name="SiteUserRoleId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="Roles" EntityType="VATXInvoiceModel.Role" />
+          <AssociationSet Name="FK_MenuRole_Role" Association="VATXInvoiceModel.FK_MenuRole_Role">
+            <End Role="Role" EntitySet="Roles" />
+            <End Role="MenuRole" EntitySet="MenuRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUser_Role" Association="VATXInvoiceModel.FK_SiteUser_Role">
+            <End Role="Role" EntitySet="Roles" />
+            <End Role="SiteUser" EntitySet="SiteUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MenuRole_Parameter_Department" Association="VATXInvoiceModel.FK_MenuRole_Parameter_Department">
+            <End Role="Parameter" EntitySet="Parameters" />
+            <End Role="MenuRole" EntitySet="MenuRoles" />
+          </AssociationSet>
+          <EntitySet Name="PaymentTerms" EntityType="VATXInvoiceModel.PaymentTerm" />
+          <EntitySet Name="Profiles" EntityType="VATXInvoiceModel.Profile" />
+          <AssociationSet Name="FK_Profile_Address" Association="VATXInvoiceModel.FK_Profile_Address">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Parameter_UserType" Association="VATXInvoiceModel.FK_Profile_Parameter_UserType">
+            <End Role="Parameter" EntitySet="Parameters" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Profile_CreatedBy" Association="VATXInvoiceModel.FK_Profile_Profile_CreatedBy">
+            <End Role="Profile" EntitySet="Profiles" />
+            <End Role="Profile1" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Profile_ModifiedBy" Association="VATXInvoiceModel.FK_Profile_Profile_ModifiedBy">
+            <End Role="Profile" EntitySet="Profiles" />
+            <End Role="Profile1" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteUser_Profile" Association="VATXInvoiceModel.FK_SiteUser_Profile">
+            <End Role="Profile" EntitySet="Profiles" />
+            <End Role="SiteUser" EntitySet="SiteUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Profile_CreatedBy" Association="VATXInvoiceModel.FK_Template_Profile_CreatedBy">
+            <End Role="Profile" EntitySet="Profiles" />
+            <End Role="Template" EntitySet="Templates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Template_Profile_ModifiedBy" Association="VATXInvoiceModel.FK_Template_Profile_ModifiedBy">
+            <End Role="Profile" EntitySet="Profiles" />
+            <End Role="Template" EntitySet="Templates" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="CountryId" />
+          </Key>
+          <Property Name="CountryId" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CountryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CountryCode" Type="String" Nullable="false" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="CountryShortName" Type="String" Nullable="false" MaxLength="3" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="States" Relationship="VATXInvoiceModel.FK_State_Country" FromRole="Country" ToRole="State" />
+        </EntityType>
+        <Association Name="FK_State_Country">
+          <End Type="VATXInvoiceModel.Country" Role="Country" Multiplicity="1" />
+          <End Type="VATXInvoiceModel.State" Role="State" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="CountryId" />
+            </Principal>
+            <Dependent Role="State">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="GetMessage_Result">
+          <Property Type="Int32" Name="MsgId" Nullable="false" />
+          <Property Type="String" Name="DescriptionText" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="ErrorMessageText" Nullable="false" MaxLength="200" />
+          <Property Type="Int16" Name="MessageTypeId" Nullable="false" />
+          <Property Type="String" Name="MessageTypeText" Nullable="false" MaxLength="300" />
+          <Property Type="Int32" Name="MessageTypeValue" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetLoginDetails_Result">
+          <Property Type="Int32" Name="SiteUserId" Nullable="false" />
+          <Property Type="DateTime" Name="LastLogin" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="PasswodChanged" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="FailedLoginAttemptCount" Nullable="true" />
+          <Property Type="DateTime" Name="FailedLoginAttemptDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="ProfileId" Nullable="false" />
+          <Property Type="String" Name="FirstName" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="LastName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="150" />
+          <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="AddressId" Nullable="true" />
+          <Property Type="Int16" Name="UserTypeId" Nullable="false" />
+          <Property Type="Int32" Name="UserTypeValue" Nullable="false" />
+          <Property Type="String" Name="UserType" Nullable="false" MaxLength="300" />
+          <Property Type="String" Name="UserName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Password" Nullable="false" MaxLength="150" />
+          <Property Type="Byte" Name="RoleId" Nullable="false" />
+          <Property Type="Boolean" Name="IsActive" Nullable="false" />
+          <Property Type="String" Name="RoleName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Address" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="CityName" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="StateId" Nullable="true" />
+          <Property Type="String" Name="Zipcode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StateName" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="GetProfile_Result">
+          <Property Type="Int32" Name="ProfileId" Nullable="false" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="LastName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="150" />
+          <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="AddressId" Nullable="true" />
+          <Property Type="Int16" Name="UserTypeId" Nullable="false" />
+          <Property Type="Int32" Name="UserTypeValue" Nullable="false" />
+          <Property Type="String" Name="UserType" Nullable="false" MaxLength="300" />
+          <Property Type="Int32" Name="SiteUserId" Nullable="false" />
+          <Property Type="String" Name="UserName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Password" Nullable="false" MaxLength="150" />
+          <Property Type="Byte" Name="RoleId" Nullable="false" />
+          <Property Type="Boolean" Name="IsActive" Nullable="false" />
+          <Property Type="String" Name="RoleName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Address" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="CityName" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="IsActive1" Nullable="true" />
+          <Property Type="Int32" Name="StateId" Nullable="true" />
+          <Property Type="String" Name="Zipcode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StateName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Zipcode1" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="IsActive2" Nullable="true" />
+          <Property Type="Int32" Name="FailedLoginAttemptCount" Nullable="true" />
+          <Property Type="DateTime" Name="FailedLoginAttemptDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="LastLogin" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="PasswodChanged" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="GetSiteUserMenu_Result">
+          <Property Type="Int16" Name="MenuItemId" Nullable="false" />
+          <Property Type="String" Name="MenuName" Nullable="false" MaxLength="100" />
+          <Property Type="Int16" Name="MenuParentId" Nullable="true" />
+          <Property Type="Int16" Name="MenuOrder" Nullable="true" />
+          <Property Type="String" Name="PageUrl" Nullable="true" MaxLength="350" />
+          <Property Type="Int16" Name="DepartmentId" Nullable="true" />
+          <Property Type="Boolean" Name="RightDelete" Nullable="true" />
+          <Property Type="Boolean" Name="RightEdit" Nullable="true" />
+          <Property Type="Boolean" Name="RightCreate" Nullable="true" />
+          <Property Type="Boolean" Name="RightView" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="Byte" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="MenuRoles" Relationship="VATXInvoiceModel.FK_MenuRole_Role" FromRole="Role" ToRole="MenuRole" />
+          <NavigationProperty Name="SiteUsers" Relationship="VATXInvoiceModel.FK_SiteUser_Role" FromRole="Role" ToRole="SiteUser" />
+        </EntityType>
+        <Association Name="FK_MenuRole_Role">
+          <End Type="VATXInvoiceModel.Role" Role="Role" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.MenuRole" Role="MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUser_Role">
+          <End Type="VATXInvoiceModel.Role" Role="Role" Multiplicity="1" />
+          <End Type="VATXInvoiceModel.SiteUser" Role="SiteUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="SiteUser">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MenuRole_Parameter_Department">
+          <End Type="VATXInvoiceModel.Parameter" Role="Parameter" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.MenuRole" Role="MenuRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="MenuRole">
+              <PropertyRef Name="DepartmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PaymentTerm">
+          <Key>
+            <PropertyRef Name="PaymentTermId" />
+          </Key>
+          <Property Name="PaymentTermId" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NoOfDays" Type="Byte" Nullable="false" />
+          <Property Name="Visibility" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Profile">
+          <Key>
+            <PropertyRef Name="ProfileId" />
+          </Key>
+          <Property Name="ProfileId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AddressId" Type="Int32" />
+          <Property Name="UserType" Type="Int16" Nullable="false" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="ModiifedBy" Type="Int32" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Address" Relationship="VATXInvoiceModel.FK_Profile_Address" FromRole="Profile" ToRole="Address" />
+          <NavigationProperty Name="Parameter" Relationship="VATXInvoiceModel.FK_Profile_Parameter_UserType" FromRole="Profile" ToRole="Parameter" />
+          <NavigationProperty Name="Profile1" Relationship="VATXInvoiceModel.FK_Profile_Profile_CreatedBy" FromRole="Profile" ToRole="Profile1" />
+          <NavigationProperty Name="Profile2" Relationship="VATXInvoiceModel.FK_Profile_Profile_CreatedBy" FromRole="Profile1" ToRole="Profile" />
+          <NavigationProperty Name="Profile11" Relationship="VATXInvoiceModel.FK_Profile_Profile_ModifiedBy" FromRole="Profile" ToRole="Profile1" />
+          <NavigationProperty Name="Profile3" Relationship="VATXInvoiceModel.FK_Profile_Profile_ModifiedBy" FromRole="Profile1" ToRole="Profile" />
+          <NavigationProperty Name="SiteUsers" Relationship="VATXInvoiceModel.FK_SiteUser_Profile" FromRole="Profile" ToRole="SiteUser" />
+          <NavigationProperty Name="Templates" Relationship="VATXInvoiceModel.FK_Template_Profile_CreatedBy" FromRole="Profile" ToRole="Template" />
+          <NavigationProperty Name="Templates1" Relationship="VATXInvoiceModel.FK_Template_Profile_ModifiedBy" FromRole="Profile" ToRole="Template" />
+        </EntityType>
+        <Association Name="FK_Profile_Address">
+          <End Type="VATXInvoiceModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="AddressId" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="AddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Parameter_UserType">
+          <End Type="VATXInvoiceModel.Parameter" Role="Parameter" Multiplicity="1" />
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Parameter">
+              <PropertyRef Name="ParameterId" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="UserType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Profile_CreatedBy">
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.Profile" Role="Profile1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Profile1">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Profile_ModifiedBy">
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.Profile" Role="Profile1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Profile1">
+              <PropertyRef Name="ModiifedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteUser_Profile">
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="1" />
+          <End Type="VATXInvoiceModel.SiteUser" Role="SiteUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="SiteUser">
+              <PropertyRef Name="ProfileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Profile_CreatedBy">
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="1" />
+          <End Type="VATXInvoiceModel.Template" Role="Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Template_Profile_ModifiedBy">
+          <End Type="VATXInvoiceModel.Profile" Role="Profile" Multiplicity="0..1" />
+          <End Type="VATXInvoiceModel.Template" Role="Template" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Profile">
+              <PropertyRef Name="ProfileId" />
+            </Principal>
+            <Dependent Role="Template">
+              <PropertyRef Name="ModifiedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VATXInvoiceModelStoreContainer" CdmEntityContainer="VATXInvoiceEntities">
+          <EntitySetMapping Name="Addresses">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Address">
+              <MappingFragment StoreEntitySet="Address">
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="Address1" ColumnName="Address" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="Zipcode" ColumnName="Zipcode" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MenuItems">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.MenuItem">
+              <MappingFragment StoreEntitySet="MenuItem">
+                <ScalarProperty Name="MenuItemId" ColumnName="MenuItemId" />
+                <ScalarProperty Name="MenuName" ColumnName="MenuName" />
+                <ScalarProperty Name="MenuParentId" ColumnName="MenuParentId" />
+                <ScalarProperty Name="MenuOrder" ColumnName="MenuOrder" />
+                <ScalarProperty Name="CssClass" ColumnName="CssClass" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MenuRoles">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.MenuRole">
+              <MappingFragment StoreEntitySet="MenuRole">
+                <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+                <ScalarProperty Name="MenuRoleId" ColumnName="MenuRoleId" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+                <ScalarProperty Name="PageUrl" ColumnName="PageUrl" />
+                <ScalarProperty Name="RightView" ColumnName="RightView" />
+                <ScalarProperty Name="RightCreate" ColumnName="RightCreate" />
+                <ScalarProperty Name="RightEdit" ColumnName="RightEdit" />
+                <ScalarProperty Name="RightDelete" ColumnName="RightDelete" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Messages">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Message">
+              <MappingFragment StoreEntitySet="Message">
+                <ScalarProperty Name="MsgId" ColumnName="MsgId" />
+                <ScalarProperty Name="ErrorMessageText" ColumnName="ErrorMessageText" />
+                <ScalarProperty Name="DescriptionText" ColumnName="DescriptionText" />
+                <ScalarProperty Name="MessageTypeId" ColumnName="MessageTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Parameters">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Parameter">
+              <MappingFragment StoreEntitySet="Parameter">
+                <ScalarProperty Name="ParameterId" ColumnName="ParameterId" />
+                <ScalarProperty Name="ParameterTypeId" ColumnName="ParameterTypeId" />
+                <ScalarProperty Name="Text" ColumnName="Text" />
+                <ScalarProperty Name="ParameterValue" ColumnName="ParameterValue" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Visibility" ColumnName="Visibility" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ParameterTypes">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.ParameterType">
+              <MappingFragment StoreEntitySet="ParameterType">
+                <ScalarProperty Name="ParameterTypeId" ColumnName="ParameterTypeId" />
+                <ScalarProperty Name="ParameterTypeText" ColumnName="ParameterTypeText" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteUsers">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.SiteUser">
+              <MappingFragment StoreEntitySet="SiteUser">
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteUserActivities">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.SiteUserActivity">
+              <MappingFragment StoreEntitySet="SiteUserActivity">
+                <ScalarProperty Name="SiteUserActivityId" ColumnName="SiteUserActivityId" />
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+                <ScalarProperty Name="LastIPUsed" ColumnName="LastIPUsed" />
+                <ScalarProperty Name="PasswodChanged" ColumnName="PasswodChanged" />
+                <ScalarProperty Name="IsPasswordReset" ColumnName="IsPasswordReset" />
+                <ScalarProperty Name="FailedLoginAttemptCount" ColumnName="FailedLoginAttemptCount" />
+                <ScalarProperty Name="IsUserLocked" ColumnName="IsUserLocked" />
+                <ScalarProperty Name="FailedLoginAttemptDate" ColumnName="FailedLoginAttemptDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteUserActivityLogs">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.SiteUserActivityLog">
+              <MappingFragment StoreEntitySet="SiteUserActivityLog">
+                <ScalarProperty Name="SiteUserActivityLogId" ColumnName="SiteUserActivityLogId" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="LogDate" ColumnName="LogDate" />
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="LogType" ColumnName="LogType" />
+                <ScalarProperty Name="LogRef" ColumnName="LogRef" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="States">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.State">
+              <MappingFragment StoreEntitySet="State">
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+                <ScalarProperty Name="StateCode" ColumnName="StateCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Templates">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Template">
+              <MappingFragment StoreEntitySet="Template">
+                <ScalarProperty Name="TemplateId" ColumnName="TemplateId" />
+                <ScalarProperty Name="TemplateContent" ColumnName="TemplateContent" />
+                <ScalarProperty Name="EmailSubject" ColumnName="EmailSubject" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="TemplateName" ColumnName="TemplateName" />
+                <ScalarProperty Name="TemplateTypeId" ColumnName="TemplateTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Country">
+              <MappingFragment StoreEntitySet="Country">
+                <ScalarProperty Name="CountryShortName" ColumnName="CountryShortName" />
+                <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+                <ScalarProperty Name="CountryName" ColumnName="CountryName" />
+                <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="GetMessage" FunctionName="VATXInvoiceModel.Store.GetMessage">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="VATXInvoiceModel.GetMessage_Result">
+                <ScalarProperty Name="MsgId" ColumnName="MsgId" />
+                <ScalarProperty Name="DescriptionText" ColumnName="DescriptionText" />
+                <ScalarProperty Name="ErrorMessageText" ColumnName="ErrorMessageText" />
+                <ScalarProperty Name="MessageTypeId" ColumnName="MessageTypeId" />
+                <ScalarProperty Name="MessageTypeText" ColumnName="MessageTypeText" />
+                <ScalarProperty Name="MessageTypeValue" ColumnName="MessageTypeValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetLoginDetails" FunctionName="VATXInvoiceModel.Store.GetLoginDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="VATXInvoiceModel.GetLoginDetails_Result">
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+                <ScalarProperty Name="PasswodChanged" ColumnName="PasswodChanged" />
+                <ScalarProperty Name="FailedLoginAttemptCount" ColumnName="FailedLoginAttemptCount" />
+                <ScalarProperty Name="FailedLoginAttemptDate" ColumnName="FailedLoginAttemptDate" />
+                <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+                <ScalarProperty Name="UserTypeValue" ColumnName="UserTypeValue" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="Zipcode" ColumnName="Zipcode" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetProfile" FunctionName="VATXInvoiceModel.Store.GetProfile">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="VATXInvoiceModel.GetProfile_Result">
+                <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+                <ScalarProperty Name="UserTypeValue" ColumnName="UserTypeValue" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+                <ScalarProperty Name="IsActive1" ColumnName="IsActive1" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="Zipcode" ColumnName="Zipcode" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+                <ScalarProperty Name="Zipcode1" ColumnName="Zipcode1" />
+                <ScalarProperty Name="IsActive2" ColumnName="IsActive2" />
+                <ScalarProperty Name="FailedLoginAttemptCount" ColumnName="FailedLoginAttemptCount" />
+                <ScalarProperty Name="FailedLoginAttemptDate" ColumnName="FailedLoginAttemptDate" />
+                <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+                <ScalarProperty Name="PasswodChanged" ColumnName="PasswodChanged" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetSiteUserMenu" FunctionName="VATXInvoiceModel.Store.GetSiteUserMenu">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="VATXInvoiceModel.GetSiteUserMenu_Result">
+                <ScalarProperty Name="MenuItemId" ColumnName="MenuItemId" />
+                <ScalarProperty Name="MenuName" ColumnName="MenuName" />
+                <ScalarProperty Name="MenuParentId" ColumnName="MenuParentId" />
+                <ScalarProperty Name="MenuOrder" ColumnName="MenuOrder" />
+                <ScalarProperty Name="PageUrl" ColumnName="PageUrl" />
+                <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+                <ScalarProperty Name="RightDelete" ColumnName="RightDelete" />
+                <ScalarProperty Name="RightEdit" ColumnName="RightEdit" />
+                <ScalarProperty Name="RightCreate" ColumnName="RightCreate" />
+                <ScalarProperty Name="RightView" ColumnName="RightView" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentTerms">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.PaymentTerm">
+              <MappingFragment StoreEntitySet="PaymentTerm">
+                <ScalarProperty Name="Visibility" ColumnName="Visibility" />
+                <ScalarProperty Name="NoOfDays" ColumnName="NoOfDays" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PaymentTermId" ColumnName="PaymentTermId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Profiles">
+            <EntityTypeMapping TypeName="VATXInvoiceModel.Profile">
+              <MappingFragment StoreEntitySet="Profile">
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModiifedBy" ColumnName="ModiifedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

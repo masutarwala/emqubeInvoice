@@ -1,0 +1,652 @@
+<div *ngIf="InvoiceData.IsCancel==false">
+  <button type="submit" style="float:right;margin:2px"  *ngIf="InvoiceData.TaxInvoiceId  != null && this.InvoiceData.TaxInvoiceId  !='null' && this.InvoiceData.TaxInvoiceId  != '' && this.InvoiceData.TaxInvoiceId  != undefined" class="btn btn-info btn-fill btn-wd" (click)="gotoInvoiceCopy(addCustomerModal,InvoiceData.QuoteId)">Copy</button>
+ </div>
+  <br>
+  <br>
+  <br>
+
+<div class="animated fadeIn">
+        <div *ngIf="spinnerVisible" class="loader-div overlay" style="display: block;">
+                <img src="../../assets/img/ui_loading_spinner_sm.gif" class="ajax-loader" />
+              </div>
+
+    <div class="modal fade" id="invoicePageModal" style="z-index: 1051;">
+        <div data-ng-include="" src="'../../shared/Popup.html'">
+        </div>
+    </div>
+
+   <div class="row" [ngClass]="{'disabled': (IsEditable != 1 && roleId !=4)}" >
+      <div class="card col-md-12">
+          <div class="row">
+         <div class="row col-md-5 invoice-cus-panel">
+            <div class="col-md-12">
+               <div class="form-group">
+                  <label class="form-label">Customer Name</label>
+                  <ng-select  [(ngModel)]="InvoiceData.customerItem" id="customer-search-select"
+                  [active]="selectProductText"
+                  name="productsNameInput"
+                  [items]="customerNames"
+                  (selected)="selectCustomer($event);GetQuotes($event)"
+                  (removed)="removed($event)"
+                  placeholder="{{selectedCustomer}}">
+              </ng-select>
+                  <!-- <select  name="Customer" required (change)="setCustomerAddress()"  [(ngModel)]="InvoiceData.CustomerId"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let Customer of CustomerList" value= {{Customer.CustomerId}}>
+                       {{Customer.CustomerName}}
+                   </option>
+               </select> -->
+               </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="form-label">Attention</label>
+                    <input name="customerContactPersonInput" maxlength="30" type="text" class="form-control border-input" placeholder="" [(ngModel)]="InvoiceData.AttentionOf">
+                </div>
+            </div>
+            <div class="col-md-12">
+               <div class="form-group">
+                  <label class="form-label">Customer Address</label>
+                  <textarea rows=4 name="customerAddressInput" type="text"  class="form-control border-input" placeholder="Customer Address" [(ngModel)]="InvoiceData.BillingAddress"></textarea>
+               </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group " >
+                <h6 class="form-control " style="display: flex;"><span style="padding-top: 0.5rem">TRN # : </span> <input name="customerContactPersonInput"style="  border: 0;padding-top: 0 rem  !important;" maxlength="30" type="text" class="form-control col-md-8" placeholder="" [(ngModel)]="InvoiceData.CustomerVATNo"></h6> <!--{{InvoiceData.CustomerVATNo}} -->
+
+                </div>
+            </div>
+         </div>
+
+         <div class="row col-md-7">
+              <div *ngIf="(InvoiceData.TaxInvoiceId!=null && InvoiceData.TaxInvoiceId!=undefined && InvoiceData.TaxInvoiceId!=null)||((this.invoiceIdcopy=='1'))" class="col-md-6">
+               <div class="form-group">
+                  <label class="form-label">Invoice No.</label>
+                  <input name="invoiceNoInput" type="text" disabled class="form-control border-input" placeholder="" [(ngModel)]="InvoiceData.InvoiceNumber">
+               </div>
+               </div>
+
+               <div *ngIf="(InvoiceData.TaxInvoiceId==null || InvoiceData.TaxInvoiceId==undefined  || InvoiceData.TaxInvoiceId==0)&&(this.invoiceIdcopy!='1')" class="col-md-6">
+                    <div class="form-group">
+                       <label class="form-label">Quote/Proforma No.</label>
+                       <select  name="QuoteNoInput" required (change)="GetQuote()"  [(ngModel)]="QuoteId"  class="form-control">
+                            <option value="0">Select</option>
+                        <option *ngFor="let Quote of QuoteDetails" value= {{Quote.QuoteId}}>
+                           {{Quote.QuoteNumber}}
+                       </option>
+                   </select>
+
+                    </div>
+                    </div>
+               <div class="col-md-6">
+               <div class="form-group">
+                  <label class="form-label">LPO Number/Customer Ref</label>
+                  <input name="invoiceNoInput" maxlength="30" type="text" class="form-control border-input" placeholder="" [(ngModel)]="InvoiceData.LPONumber">
+               </div>
+               </div>
+             <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="text"  name="invoiceDateInput" style="background:white"  class="form-control" [bsConfig]="{dateInputFormat: 'DD-MM-YYYY'}" readonly [minDate]="minDate" [maxDate]="maxDate" #dp="bsDatepicker" bsDatepicker [(ngModel)]="InvoiceData.InvoiceDate">
+                </div>
+            </div>
+
+            <div class="col-md-6" style="display:flex" >
+               <div class="form-group" style="width:80%">
+                  <label class="form-label">Currency</label>
+                  <select  name="currency" required (change)="SetRate()"  [(ngModel)]="InvoiceData.CurrencyId"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let Currency of CurrencyList" value= {{Currency.CurrencyId}}>
+                       {{Currency.CurrencySymbol}}
+                   </option>
+               </select>
+               </div>
+                <div class="form-group">
+                  <label class="form-label">Rate</label>
+                  <input  name="invoiceRateInput" readonly type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="InvoiceData.ConversionRate">
+               </div>
+            </div>
+
+
+            <div class="col-md-6" >
+               <div class="form-group">
+                  <label class="form-label">Payment Terms</label>
+                  <i class="fa fa-info-circle" aria-hidden="true"  data-html="true" data-original-title="These payment terms have this information with it"></i>
+                  <select  name="PaymentTerm"  required   [(ngModel)]="InvoiceData.PaymentTermId"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let PaymentTerm of PaymentTermList" value= {{PaymentTerm.PaymentTermId}}>
+                       {{PaymentTerm.Name}}
+                   </option>
+               </select>
+                 </div>
+               <!-- <div class="form-group">
+                  <label class="form-label">Other Terms</label>
+                   <input  name="invoiceDateInput" class="form-control" type="text" >
+                 </div> -->
+            </div>
+
+            <div class="col-md-6">
+               <div class="form-group">
+                  <label class="form-label">Invoice Type</label>
+                  <select  name="State" required  [(ngModel)]="InvoiceData.InvoiceType"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let invoice of InvoiceTypeList" value= {{invoice.ParameterValue}}>
+                       {{invoice.Text}}
+                   </option>
+               </select>
+                 </div>
+            </div>
+
+            <div class="col-md-6">
+               <div class="form-group">
+                  <label class="form-label">Sales Executive</label>
+                  <select  name="Sales Executive" required  [(ngModel)]="InvoiceData.SalesExecutiveId"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let Executive of SalesExecutiveList" value= {{Executive.SalesExecutiveId}}>
+                       {{Executive.Name}}
+                   </option>
+               </select>
+                 </div>
+            </div>
+
+            <div class="col-md-6">
+               <div class="form-group">
+                  <label class="form-label">Division</label>
+                  <select  name="Division" required  [(ngModel)]="InvoiceData.BusinessDivisionId"  class="form-control">
+                        <option value="0">Select</option>
+                    <option *ngFor="let Division of BusinessDivisionList" value= {{Division.BusinessDivisionId}}>
+                       {{Division.DivisionName}}
+                   </option>
+               </select>
+                 </div>
+            </div>
+
+         </div>
+         </div>
+
+      </div>
+
+      <div class="card col-md-12">
+         <div class="row">
+             <div class="col-md-2">
+               <div class="form-group">
+                  <label class="form-label">Invoice Type</label>
+                  <select  name="Invoice Type"  required  [(ngModel)]="InvoiceData.VATType" disabled (change)="ResetVATData('0')"  class="form-control">
+                        <option value="0">Select</option>
+                   <option *ngFor="let VATType of VATTypeList" value= {{VATType.ParameterValue}}>
+                      {{VATType.Text}}
+                  </option>
+              </select>
+                 </div>
+            </div>
+            <div class="col-md-2" style="margin:auto 0px">
+               <div class="form-group" style="margin:auto 0px">
+                <label class="" style="width:100%"><input disabled type="checkbox" [(ngModel)]="InvoiceData.IsTaxInclusive" (change)="ResetVATData('1')" name="checkbox" >Rate Inc. VAT</label>
+                 </div>
+            </div>
+
+              <div class="col-md-2">
+               <div class="form-group">
+                  <label class="form-label">Sales Ledger</label>
+                  <select  name="Sales Ledger" required  [(ngModel)]="InvoiceData.AccountLedgerId"  class="form-control">
+                        <option value="0">Select</option>
+                   <option *ngFor="let AccountLedger of AccountLedgerList" value= {{AccountLedger.AccountLedgerId}}>
+                      {{AccountLedger.AccountLedgerCode}}
+                  </option>
+              </select>
+                 </div>
+            </div>
+
+            <div class="col-md-2">
+               <div class="form-group">
+                  <label class="form-label">Delivery Date</label>
+                  <input type="text"  name="DeliveryDate"  class="form-control"  style="background:white" [minDate]="minDateDelivery" [bsConfig]="{dateInputFormat: 'DD-MM-YYYY'}" [maxDate]="maxDateDelivery" #dp="bsDatepicker" bsDatepicker [(ngModel)]="InvoiceData.DeliveryDate">
+
+               </div>
+            </div>
+            <div class="col-md-2">
+               <div class="form-group">
+                  <label class="form-label">Payment Date</label>
+                  <input type="text"  id="PaymentDate"  name="PaymentDate"  style="background:white"  class="form-control" [bsConfig]="{dateInputFormat: 'DD-MM-YYYY'}"  [minDate]="minDate" [maxDate]="maxDate" #dp="bsDatepicker" bsDatepicker [(ngModel)]="InvoiceData.PaymentRecdDate">
+                </div>
+            </div>
+            <div class="col-md-2">
+               <div class="form-group">
+                  <label class="form-label">Place of Supply</label>
+                  <select  name="Place of Supply" required  [(ngModel)]="InvoiceData.PlaceOfSupply"  class="form-control">
+                    <option value="0">Select</option>
+                    <option *ngFor="let item of stateList" value= {{item.StateId}}>
+                        {{item.StateName}}
+                    </option>
+                </select>
+                 </div>
+            </div>
+         </div>
+      </div>
+
+      <!--delivery detail card end-->
+      <div class="card col-md-12">
+         <h5 class="title">Items Invoiced</h5>
+        <!--editable grid begin-->
+             <div class="row">
+                <div class="col-md-12">
+                    <div class="content table-responsive table-full-width" style="overflow-x: visible;">
+                     <table class="table table-bordered">
+                        <thead>
+                           <tr>
+                              <th style="width:24%">Item</th>
+                              <th style="width:8%">UOM</th>
+                              <th style="width:7%">Qty</th>
+                              <th style="width:10%">Rate</th>
+                              <th style="width:14%">Discount</th>
+                              <th style="width:9%">PreTax</th>
+                              <th style="width:8%">VAT</th>
+                              <th style="width:9%">Tax</th>
+                              <th style="width:9%">Amount</th>
+                              <th style="width:3%"></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr *ngFor="let row of SelectedProductList;let row_no = index">
+                                <td>
+                                    <div class="dropdown dropdown-scroll" ng-app="app"  id="productDD">
+                                        <ng-select
+                                            [active]="selectProductText"
+                                            name="productsNameInput"
+                                            [items]="productNames"
+                                            (data)="refreshValue(row)"
+                                            (selected)="selectProduct($event,row)"
+                                            (removed)="removed($event)"
+                                            placeholder="{{row.selectedProduct}}">
+                                        </ng-select>
+                                    </div>
+                                    <div>
+                                        <textarea class="form-control" [(ngModel)]="row.ProductDescription">
+                                        </textarea>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="">
+                                            <select  name="UOM" required  [(ngModel)]="row.UOMId"  class="form-control">
+                                                <option value="0">Select</option>
+                                           <option *ngFor="let UOM of UOMList" value= {{UOM.UOMId}}>
+                                              {{UOM.Name}}
+                                          </option>
+                                          </select>
+
+
+                                    </div>
+                                </td>
+                                <td>
+                                    <input name="" type="number" class="grid-input form-control border-input" (change)="CalculateTaxAmount()"  placeholder="" value="" [(ngModel)]="row.Quantity">
+                                </td>
+                                <td>
+                                    <input name="" type="number" class="grid-input form-control border-input" (change)="CalculateTaxAmount()" placeholder="" value="" [(ngModel)]="row.Rate">
+                                </td>
+                                <td>
+                                    <div style="width:100%">
+                                        <input name="" type="number" [disabled]="InvoiceData.IsTaxInclusive==true || InvoiceData.VATType==1" (change)="CalculateTaxAmount()" class="grid-input form-control border-input" style="width:52%;display:inline-block" placeholder="" value="" [(ngModel)]="row.Discount">
+                                          <select  name="Rate" [disabled]="InvoiceData.IsTaxInclusive==true || InvoiceData.VATType==1" (change)="CalculateTaxAmount()"  [(ngModel)]="row.ParameterValue" style="width:44%;display:inline-block;"  class="form-control">
+                                                <option value="0">Select</option>
+                                           <option *ngFor="let Rate of RateList" value= {{Rate.ParameterValue}}>
+                                              {{Rate.Text}}
+                                          </option>
+                                          </select>
+
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="number" style="padding-right:0px;padding-left:1px;" [disabled]="true" name="" class="grid-input form-control border-input"   placeholder="" value="" [(ngModel)]="row.PreTaxAmount">
+                                </td>
+                                <td>
+                                    <!-- {{row | json}} -->
+                                     <div  class="">
+                                            <select [disabled]="InvoiceData.IsTaxInclusive==true || InvoiceData.VATType==1" (change)="CalculateTaxAmount()"  name="VATCode" required  [(ngModel)]="row.VatCodeId"  class="form-control">
+                                                    <option value="0">Select</option>
+                                               <option *ngFor="let VATCode of VATCodeList" value= {{VATCode.VatCodeId}}>
+                                                  {{VATCode.VATCodeName}}
+                                              </option>
+                                              </select>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="number" [disabled]="true" style="padding-right:0px;padding-left:1px;" name="" class="grid-input form-control border-input"   placeholder="" value="" [(ngModel)]="row.TaxAmount">
+                                </td>
+                                <td>
+                                    <input style="width:100%" type="number" style="padding-right:0px;padding-left:1px;" [disabled]="true" name="" class="grid-input form-control border-input" placeholder="" value="" [(ngModel)]="row.Amount">
+                                </td>
+                                <td>
+                                    <a (click)="deleteInvoiceProduct(row_no)" class="" >
+                                      <i class="fa fa-2x fa-trash"></i>
+                                    </a>
+                                </td>
+                           </tr>
+                        </tbody>
+                     </table>
+               </div>
+
+
+                </div>
+
+                <div *ngIf="InvoiceData.IsCancel==false" class="" style="padding:12px">
+                 <button (click)="addOneRow()" class="btn btn-primary" >
+                    Add Row
+                 </button>
+                 <!-- <button (click)="CalculateTaxAmount()" class="btn btn-primary" >
+                        Calculate
+                     </button> -->
+                 </div>
+
+                 <div class="col-md-12 row" style="padding:12px">
+                     <div class="col-md-6">
+
+                    <table class="tax-detail-table table-bordered" *ngIf="InvoiceData.IsTaxInclusive!=true && InvoiceData.VATType!=1">
+                    <tbody>
+                    <tr>
+                        <th>Tax Type</th>
+                        <th>Pre Tax</th>
+                        <th>Tax</th>
+                        <th>Total</th>
+                    </tr>
+                    <tr *ngFor="let row of TaxSummaryList;let row_no = index">
+                        <td>{{row.VATCode}}</td>
+                        <td> {{row.PreTax}}</td>
+                        <td> {{row.Tax}} </td>
+                        <td> {{row.Total}} </td>
+                    </tr>
+                   </tbody>
+                    <tfoot>
+                         <tr>
+                                <th></th>
+                        <th><span>{{InvoiceData.UAECurrencySymbol}}  {{AggPreTaxUAE}}</span></th>
+                        <th><span> {{InvoiceData.UAECurrencySymbol}} {{AggTaxUAE}} </span></th>
+                        <th><span> {{InvoiceData.UAECurrencySymbol}} {{AggTotalUAE}} </span></th>
+                        </tr>
+                    </tfoot>
+                    <tfoot *ngIf="InvoiceData.CurrencyId!=1">
+                        <tr>
+                       <th></th>
+                       <th><span>{{InvoiceData.CurrencySymbol}} {{AggPreTax}}</span></th>
+                       <th><span>{{InvoiceData.CurrencySymbol}} {{AggTax}} </span></th>
+                       <th><span>{{InvoiceData.CurrencySymbol}} {{AggTotal}} </span></th>
+                       </tr>
+                   </tfoot>
+                  </table>
+
+                     </div>
+                     <!-- <div class="col-md-6 row">
+                          <table class="col-md-12 table invoice-total-block-table">
+                                <tr>
+                                        <td colspan="2"><span> Pre Tax Amount </span><span *ngIf="AggPreTax>0"> (in words) :{{AggPreTaxinWrods}}  </span></td>
+
+                                         <td><span> {{AggPreTax}} </span></td>
+                                    </tr>
+                              <tr>
+                                  <td style="width:30%;"><span> Discount </span></td>
+                                   <td>
+                                       <div class="col-md-12 row">
+                                        <input name="" type="number" (change)="CalculateTaxAmount()" class="grid-input form-control border-input" [(ngModel)]="InvoiceData.SimplifiedDiscount" style="width:70px;display:inline-block" placeholder="" value="" >
+                                        <select  name="SimplifiedDiscount" (change)="CalculateTaxAmount()"   [(ngModel)]="InvoiceData.SimplifiedDiscountRateId" style="width:30%;float:right;"  class="form-control">
+                                            <option *ngFor="let SimplifiedDiscount of SimplifiedDiscountRateList" (change)="CalculateTaxAmount()" value= {{SimplifiedDiscount.ParameterValue}}>
+                                              {{SimplifiedDiscount.Text}}
+                                          </option>
+                                          </select>
+                                        </div>
+                                  </td>
+                                   <td><span> {{AggDiscount}} </span></td>
+                              </tr>
+                              <tr>
+                                  <td><span> VAT </span><span *ngIf="AggTax!=0"> (in words) :{{AggTaxinWrods}}  </span></td>
+                                   <td>
+                                       <div class="col-md-12 row" style="width:120px">
+                                            <select  name="Rate"   [(ngModel)]="InvoiceData.SimplifiedVATCodeId" style="width:100%;float:right;"  class="form-control">
+                                                    <option *ngFor="let SimplifiedVATCode of SimplifiedVATCodeList" value= {{SimplifiedVATCode.VatCodeId}}>
+                                                      {{SimplifiedVATCode.VATCodeName}}
+                                                  </option>
+                                                  </select>
+                                        </div>
+                                  </td>
+                                   <td><span> {{AggTax}}</span></td>
+                              </tr>
+
+                               <tr class="invoice-create-total-panel">
+                                   <td colspan="2">
+                                      <span> Invoice Total </span><span *ngIf="AggTotal>0"> (in words) :{{AggTotalinWrods}}  </span>
+                                  </td>
+                                   <td><span>  {{AggTotal}}</span></td>
+                              </tr>
+
+                         </table>
+                     </div> -->
+                </div>
+
+
+            </div>
+
+        <!--editable grid end-->
+
+      </div>
+
+
+      <div class="card col-md-12">
+         <div class="row">
+            <div class="col-md-12">
+               <div class="form-group">
+                  <label class="form-label">Terms & Conditions</label>
+                  <simple-tiny style="width:30%;"  elementId="myeditor" content="{{InvoiceData.FooterText}}" (onEditorChange)="GetEditorComponent($event)">
+                </simple-tiny>
+
+                <!-- <fieldset class="">
+                    <app-ngx-editor class="" maxlength="2000" [config]="editorConfig" [(ngModel)]="invoiceData.Terms" [spellcheck]="true"></app-ngx-editor>
+
+                 </fieldset> -->
+
+            <div *ngIf=" IsEditable == 1 || roleId ==4"  class="text-center padded-container col-md-12">
+                <button type="submit"  style="float: left;" class="btn btn-info btn-fill btn-wd " (click)="backtolist()">Back</button>
+              <div *ngIf="InvoiceData.IsCancel==false">
+                <button type="submit"  style="float: right;margin: 2px;" class="btn btn-info btn-fill btn-wd" (click)="addUpdateInvoice(false)">Save</button>
+
+                <button type="submit" style="float: right;margin: 2px;"  *ngIf="InvoiceData.TaxInvoiceId!=null && InvoiceData.TaxInvoiceId!=undefined && InvoiceData.TaxInvoiceId!=null" class="btn btn-info btn-fill btn-wd" (click)="generatePdf(invoiceId)">Print Invoice</button>
+                <button type="submit" style="float: right;margin: 2px;" *ngIf="InvoiceData.TaxInvoiceId!=null && InvoiceData.TaxInvoiceId!=undefined && InvoiceData.TaxInvoiceId!=null" class="btn btn-info btn-fill btn-wd" (click)="cancelInvoice(CancelCustomerModal,true)">cancel Invoice</button>
+ </div>
+                <!-- <a download="{{invoiceDownloadLink}}">Download Invoice</a> -->
+
+            </div>
+         </div>
+      </div>
+
+      <div class="clearfix"></div>
+
+
+   </div>
+</div>
+</div>
+
+</div>
+<!--
+<div bsModal #largeModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Invoice</h4>
+        <button type="button" class="close" (click)="largeModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;" id="invoicebody">
+
+
+          <div class="" style="height: 110px;width:100%">
+            <div class="pull-right" style="float:right"><img src="../assets/img/emqube_logo.png"></div>
+         </div>
+          <div class="" style="margin-top:20px;border:1px solid black;margin-right: 15px;margin-left: 15px;">
+                <div class="text-center" style="border:1px solid grey;background: grey;color:black;text-align:center">
+                    <h2>Invoice</h2>
+                </div>
+                <div class="" style="margin-right:0px;margin-left:0px;padding:5px">
+                    <div  style="width:65%;display:inline-block">
+                        <div>Bill To</div>
+                        <div>UAE Shipping Association</div>
+                        <div>P.O. BOX 125018, Dubai, UAE</div>
+                    </div>
+                    <div  style="width:34%;display:inline-block">
+                        <div><span>NO.: </span><span>06/17/99</span></div>
+                        <div><span>Date: </span><span>18-Jun-2017</span></div>
+                    </div>
+
+                     <div  style="width:60%;display:inline-block">
+                        <div><span>Attn: </span><span>Anne Zapata</span></div>
+                    </div>
+                    <div  style="width:35%;display:inline-block">
+                    </div>
+                </div>
+          </div>
+          <div style="margin-right: 15px;margin-left: 15px;">
+              <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                  <div style="width:100%" >
+                     <table class="" style="width:100%;border-collapse: collapse;">
+                        <thead>
+                           <tr>
+                              <th style="width:10%;text-align:left;border: 1px solid black;">Sr. No.</th>
+                              <th style="width:68%;text-align:left;border: 1px solid black;">Description</th>
+                              <th style="width:15%;text-align:left;border: 1px solid black;">Amount</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr *ngFor="let row of invoiceProducts; let i = index">
+                                <td style="border: 1px solid black;">{{i + 1}}</td>
+                                <td style="border: 1px solid black;">{{row.enteredNotes}}</td>
+                                <td style="border: 1px solid black;">{{row.enteredQuantity}}</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                     <table style="width:100%;margin-top: 15px;border-top: 1px solid black;padding:5px">
+                         <tr>
+                             <td style="width:78%"><div style="text-align:right;padding-right:20px"><b>Item Total</b></div></td>
+                              <td style="width:15%"><b>6,600.00</b></td>
+                         </tr>
+                         <tr>
+                             <td><span><b>AED Six Thousand Six Hundred Only</b></span> <span><b>Grand Total</b></span></td>
+                              <td><b>6,600.00</b></td>
+                         </tr>
+                    </table>
+                    </div>
+               </div>
+               <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                        <div style="width:100%"><span><b>Terms & Conditions: </b></span><span>This is a computer generated invoice and does not need any signature or seal.</span></div>
+                        <div style="width:100%"><span><b>Payment Terms: </b></span><span>terms</span></div>
+                </div>
+                <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                    <div style="width:49%;display:inline-block">
+                        <div><span>In Favour of: </span><span><b>emQube LLC</b></span></div>
+                        <div>
+                            Remit to: EMQUBE LLC<br>
+                            A/C NO: 101 1105257001<br>
+                            Emirates NBD, AL RAS BRANCH, DUBAI UAE<br>
+                            IBAN No: AE430260001011105257001
+                        </div>
+                    </div>
+                    <div style="width:50%;display:inline-block">
+
+                        <div style="height:60px">
+
+                        </div>
+                       <div style="float:right">
+                           <b>Mohammed Sutarwala<br>
+                           Authorized Signatory</b>
+                        </div>
+                    </div>
+                </div>
+          </div>
+
+
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="largeModal.hide()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="printdiv()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+<!-- <div bsModal id="addUserModal" #addUserModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" [config]="{backdrop: 'static',  keyboard: false}"  aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+
+              <button type="button" class="close" (click)="addUserModal.hide()" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+                    this Quote will be cancelled. Do you want to continue?
+
+
+
+
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="addUserModal.hide()">Close</button>
+              <button type="submit" class="btn btn-info btn-fill btn-wd" (click)="addUpdateInvoice(true)">submit</button> -->
+              <!-- <button type="submit" class="btn btn-info btn-fill btn-wd" (click)="addUpdateInvoice(2)">Save as Copy</button> -->
+            <!-- </div> -->
+          <!-- </div> -->
+          <!-- /.modal-content -->
+        <!-- </div> -->
+        <!-- /.modal-dialog -->
+      <!-- </div> -->
+      <!-- /.modal -->
+
+<div bsModal id="addCustomerModal" #addCustomerModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"  [config]="{backdrop: 'static',  keyboard: false}" aria-labelledby="myModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+
+          <button type="button" class="close" (click)="addCustomerModal.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;margin: 20px" id="" >
+
+            <div class="row ml-5">
+
+             Do you want to continue to copy?
+            </div>
+        </div>
+          <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="addCustomerModal.hide()">No</button>
+          <button type="button" class="btn btn-primary" (click)="CopyItem(addCustomerModal)">Yes</button>
+        </div>
+     <!-- /.modal-content  </div>-->
+    </div><!-- /.modal-dialog -->
+  </div><!-- /.modal -->
+      </div>
+
+
+<div bsModal id="CancelCustomerModal" #CancelCustomerModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"  [config]="{backdrop: 'static',  keyboard: false}" aria-labelledby="myModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+
+          <button type="button" class="close" (click)="CancelCustomerModal.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;margin: 20px" id="" >
+
+            <div class="row ml-5">
+
+                Are you sure to cancel invoice?
+            </div>
+        </div>
+          <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="CancelCustomerModal.hide()">No</button>
+          <button type="button" class="btn btn-primary" (click)="addUpdateInvoice(true)">Yes</button>
+        </div>
+     <!-- /.modal-content  </div>-->
+    </div><!-- /.modal-dialog -->
+  </div><!-- /.modal -->
+      </div>

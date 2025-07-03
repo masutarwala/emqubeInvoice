@@ -1,0 +1,84 @@
+<div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;" id="invoicebody">
+          <div class="" style="height: 110px;width:100%">
+        
+         </div>
+          <div class="" style="margin-top:20px;border:1px solid black;margin-right: 15px;margin-left: 15px;">
+                <div class="text-center" style="border:1px solid grey;background: grey;color:black;text-align:center">
+                    <h2>Invoice</h2>
+                </div>
+                <div class="" style="margin-right:0px;margin-left:0px;padding:5px">
+                    <div  style="width:65%;display:inline-block">
+                        <div>Bill To</div>
+                        <div>UAE Shipping Association</div>
+                        <div>P.O. BOX 125018, Dubai, UAE</div>
+                    </div>
+                    <div  style="width:34%;display:inline-block">
+                        <div><span>NO.: </span><span>06/17/99</span></div>
+                        <div><span>Date: </span><span>18-Jun-2017</span></div>
+                    </div>
+                   
+                     <div  style="width:60%;display:inline-block">
+                        <div><span>Attn: </span><span>Anne Zapata</span></div>
+                    </div>
+                    <div  style="width:35%;display:inline-block">
+                    </div>
+                </div>
+          </div>
+          <div style="margin-right: 15px;margin-left: 15px;">
+              <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                  <div style="width:100%" >
+                     <table class="" style="width:100%;border-collapse: collapse;">
+                        <thead>
+                           <tr>
+                              <th style="width:10%;text-align:left;border: 1px solid black;">Sr. No.</th>
+                              <th style="width:68%;text-align:left;border: 1px solid black;">Description</th>
+                              <th style="width:15%;text-align:left;border: 1px solid black;">Amount</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr *ngFor="let row of invoiceProducts; let i = index">
+                                <td style="border: 1px solid black;">{{i + 1}}</td>
+                                <td style="border: 1px solid black;">{{row.enteredNotes}}</td>
+                                <td style="border: 1px solid black;">{{row.enteredQuanity}}</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                     <table style="width:100%;margin-top: 15px;border-top: 1px solid black;padding:5px">
+                         <tr>
+                             <td style="width:78%"><div style="text-align:right;padding-right:20px"><b>Item Total</b></div></td>
+                              <td style="width:15%"><b>6,600.00</b></td>
+                         </tr>
+                         <tr>
+                             <td><span><b>AED Six Thousand Six Hundred Only</b></span> <span><b>Grand Total</b></span></td>
+                              <td><b>6,600.00</b></td>
+                         </tr>
+                    </table>
+                    </div>
+               </div>
+               <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                        <div style="width:100%"><span><b>Terms & Conditions: </b></span><span>This is a computer generated invoice and does not need any signature or seal.</span></div>
+                        <div style="width:100%"><span><b>Payment Terms: </b></span><span>terms</span></div>
+                </div>
+                <div class="" style="margin-top:15px;border:1px solid black;padding:5px">
+                    <div style="width:49%;display:inline-block">
+                        <div><span>In Favour of: </span><span><b>emQube LLC</b></span></div>
+                        <div>
+                            Remit to: EMQUBE LLC<br>
+                            A/C NO: 101 1105257001<br>
+                            Emirates NBD, AL RAS BRANCH, DUBAI UAE<br>
+                            IBAN No: AE430260001011105257001
+                        </div>
+                    </div>
+                    <div style="width:50%;display:inline-block">
+               <!--         <div class="pull-right"><img src="../assets/img/mohdsign.png"></div>    -->
+                        <div style="height:60px">
+                          
+                        </div>
+                       <div style="float:right">
+                           <b>Mohammed Sutarwala<br>
+                           Authorized Signatory</b>
+                        </div>
+                    </div>
+                </div>
+          </div>
+      </div>

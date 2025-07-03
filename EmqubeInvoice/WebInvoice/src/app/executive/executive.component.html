@@ -1,0 +1,75 @@
+<div class="animated fadeIn">
+   <div class="row">
+            
+      <div class="card col-md-12">
+         
+         
+         <div class="row" style="padding: 5px 15px;">
+                  
+                  <h5 class="title col-sm-6" >Executives</h5>
+                  <div class="col-sm-4"></div>
+                  <button data-toggle="modal" (click)="addNewItem(addExecModal)" class="btn btn-primary col-sm-2" >Add Executive</button>
+            </div>
+
+         <div class="row">
+            <div class="col-md-12">
+                  <div class="content table-responsive table-full-width">
+                     <table class="table table-striped">
+                        <thead>
+                           <tr>
+                              <th>Executive Id</th>
+                              <th>Executive Name</th>
+                              <th></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr *ngFor="let row of executiveData">
+                                <td>{{row.ExecutiveId}}</td>
+                                <td>{{row.ExecutiveName}}</td>
+                                <td>
+                                    <button data-toggle="modal" (click)="editItem(addExecModal,row)" class="" >
+                                      <span class="glyphicons glyphicons-edit"></span>
+                                      </button>
+                                </td>
+                           </tr>
+                        </tbody>
+                     </table>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      
+      <div class="clearfix"></div>
+   </div>
+</div>
+
+
+<div bsModal id="addExecModal" #addExecModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add Executive</h4>
+        <button type="button" class="close" (click)="addExecModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="font-weight: 400;color:black;font-size: 16px;line-height: 24px;" id="">
+          
+          
+         <div class="col-md-6">
+               <div class="form-group">
+                  <label>Executive Name</label>
+                  <input  name="executiveNameInput" type="text" class="form-control border-input" placeholder="" value="" [(ngModel)]="modalData.ExecutiveName">
+               </div>
+            </div>
+
+       
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="addExecModal.hide()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="addEditExecutive(addExecModal)">Save</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

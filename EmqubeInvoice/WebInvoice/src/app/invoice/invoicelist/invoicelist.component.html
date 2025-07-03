@@ -1,0 +1,121 @@
+<div class="animated fadeIn">
+            <div *ngIf="spinnerVisible" class="loader-div overlay" style="display: block;">
+                        <img src="../../assets/img/ui_loading_spinner_sm.gif" class="ajax-loader" />
+                      </div>
+   <div class="row">
+      <div class="card col-md-12">
+            <div class="row" class="cust-filter-wrap" style="padding: 5px 15px;display: flex;">
+               <div class="filter-class" style="display: flex;width:90%;">
+                  <input type="text" style="margin-right:10px;width:80%" class="form-control" [(ngModel)]="filterQuery" placeholder="Invoice Number,Invoice Date,Customer Name,Value,Tax,Division,Product,Sales Executive,Payment Date"/>
+                  <!-- <input type="text" style="margin-right:10px;"  class="form-control col-sm-2" [(ngModel)]="filterCustomerName" placeholder="Customer Name"/>
+                  <input type="text" style="margin-right:10px;" class="form-control col-sm-2" [(ngModel)]="filterDivision" placeholder="Division"/>
+                  <input type="text" style="margin-right:10px;" class="form-control col-sm-2" [(ngModel)]="filterSalesExecutive" placeholder="Sales Executive"/>-->
+                  <!-- <select style="margin-right:10px;"  name="Year"   [(ngModel)]="filterPaid"  class="form-control col-sm-2">
+                     <option value="0">Select</option>
+                     <option  value="1">Paid</option>
+                     <option  value="2">Not Paid</option>
+                    </select>
+                    <select style="margin-right:10px;"  name="Year"   [(ngModel)]="filterMonth"  class="form-control col-sm-2">
+                     <option value="0">Select</option>
+                     <option *ngFor="let month of MonthData" value= {{month.MonthId}}>
+                        {{month.Shortname}}
+                    </option>
+                    </select> -->
+
+                  <select style="margin-right:10px;width:20%"  name="Year"   [(ngModel)]="filterYear" (change)="changeYear()" class="form-control">
+                   <option value="0">Select</option>
+                   <option *ngFor="let year of invoiceYearList" value= {{year}}>
+                      {{year}}
+                  </option>
+                  </select>
+                  <a href="javascript:void(0)" (click)="clearFilter()" class="clear-filter">Clear Filter</a>
+
+               </div>
+                <div style="width:10%">
+                  <!-- <div class="col-sm-9"> </div> -->
+                  <a  style="margin-left:10px;float:right;" (click)="$event.preventDefault();gotoInvoive(null)" class="btn btn-primary" >Add Invoice</a>
+                           </div>
+               </div>
+
+         <div class="row">
+            <div class="col-md-12">
+                  <div class="content table-responsive table-full-width">
+                     <table  style ="padding: 0;"class="table table-striped"  [mfData]="invoiceList | invoicefreeSearch :filterQuery:filterQuery:filterQuery:filterQuery:filterQuery:filterQuery:filterQuery:filterQuery:filterQuery:filterQuery"  #mf="mfDataTable" [mfRowsOnPage]="100">
+                        <thead>
+                           <tr>
+                              <!--<th><mfDefaultSorter by="InvoiceNo">Invoice No</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="InvoiceDate">Date</mfDefaultSorter></th>
+                              <th><mfDefaultSorter by="InvoiceAmount">Amount</mfDefaultSorter></th>-->
+                              <th>Invoice Number</th>
+                              <th>Invoice Date</th>
+                              <th>Customer Name</th>
+                              <th>Pre Tax</th>
+                              <!-- <th>Tax</th> -->
+                              <th>Total</th>
+
+                              <th>Division</th>
+                              <th>Product</th>
+                              <th>Sales Executive</th>
+                              <th>Payment Date</th>
+                              <th>Action</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr style="font-size: 12px;" *ngFor="let row of mf.data">
+                                <td style="font-size: 12px;">{{row.InvoiceNumber}}  </td>
+                                <td style="font-size: 12px;min-width: 100px;">{{row.InvoiceDateString}}</td>
+                                <td style="font-size: 12px;">{{row.CustomerName}}</td>
+                                <td style="font-size: 12px;">{{row.CurrencySymbol}} {{row.PreTaxTotal}}</td><!--{{row.TotalVAT}}-->
+                                <!-- <td style="font-size: 12px;">{{row.CurrencySymbol}} {{row.TotalVAT}}</td> -->
+                                <td style="font-size: 12px;">{{row.CurrencySymbol}} {{row.InvoiceTotal}}</td>
+                                <td style="font-size: 12px;">{{row.DivisionName}}</td>
+                                <td style="font-size: 12px;width: 200px;" >{{row.ProductName}}</td>
+                                <td style="font-size: 12px;">{{row.SExecutiveName}}</td>
+                                <td style="font-size: 12px;min-width: 100px;">{{row.PaymentRecdDateString}}</td>
+                                <td style="display: flex">
+                                 <a  (click)="$event.preventDefault();gotoInvoive(row.TaxInvoiceId)"  title="Edit"><span class="glyphicons glyphicons-edit"></span></a>
+                                 <a *ngIf="!(row.InvoiceTotal==0&&row.TotalVAT==0)" (click)="$event.preventDefault();addNewItem(addCustomerModal,row)"  title="Edit payment"><span class="glyphicons glyphicons-credit-card"></span></a>
+
+                                 <!-- <a  (click)="$event.preventDefault();gotoInvoiceCopy(row.TaxInvoiceId)"  title="copy"><span class="glyphicons glyphicons-copy"></span></a> -->
+                                 <a *ngIf="!(row.InvoiceTotal==0&&row.TotalVAT==0)" (click)="$event.preventDefault();generatePdf(row.TaxInvoiceId)"  title="Print"><span class="glyphicons glyphicons-print"></span></a>
+
+                              </td>
+                           </tr>
+                        </tbody>
+                        <tfoot>
+                              <tr>
+                                    <td colspan="12">
+                                          <mfBootstrapPaginator [rowsOnPageSet]="[50,100,150]"></mfBootstrapPaginator>
+                                    </td>
+                              </tr>
+                        </tfoot>
+                     </table>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="clearfix"></div>
+   </div>
+
+</div>
+  <div bsModal id="addCustomerModal" #addCustomerModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add Payment</h4>
+        <button type="button" class="close" (click)="addCustomerModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div style="padding-left:8%;padding-bottom: 10px;width: 50%;">
+      Payment Date  <input type="text" id="PaymentDate" name="PaymentDate" [(ngModel)]="InvoiceData.PaymentRecdDate" style="background:white;"  class="form-control" [bsConfig]="{dateInputFormat: 'DD-MM-YYYY'}"  [minDate]="minDate" [maxDate]="maxDate" #dp="bsDatepicker" bsDatepicker   >
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="addCustomerModal.hide()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="addPayment(InvoiceData,addCustomerModal)">Save</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

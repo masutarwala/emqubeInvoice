@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25123.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmqubeInvoice.DAL", "EmqubeInvoice.DAL\EmqubeInvoice.DAL.csproj", "{393A4311-F4B9-45F8-A831-70E30F37ECFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmqubeInvoice.BL", "EmqubeInvoice.BL\EmqubeInvoice.BL.csproj", "{1DD40560-759E-4A7A-93B3-65D53F98BD09}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmqubeInvoice.Entity", "EmqubeInvoice.Entity\EmqubeInvoice.Entity.csproj", "{5A2DA5DF-80FC-461A-A768-2427E98A8DC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmqubeInvoice.Interface", "EmqubeInvoice.Interface\EmqubeInvoice.Interface.csproj", "{EEA2DE90-A498-4860-9E9A-46440EA66C1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "emQubeLibrary", "..\emQubeLibrary\emQubeLibrary.csproj", "{A8C69C4B-5FB8-4A06-A7B3-81B495DF7ECB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmqubeInvoice.API", "EmqubeInvoice.API\EmqubeInvoice.API.csproj", "{7426C0EE-A10D-400E-B043-BD2D8386116F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{393A4311-F4B9-45F8-A831-70E30F37ECFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{393A4311-F4B9-45F8-A831-70E30F37ECFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{393A4311-F4B9-45F8-A831-70E30F37ECFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{393A4311-F4B9-45F8-A831-70E30F37ECFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DD40560-759E-4A7A-93B3-65D53F98BD09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DD40560-759E-4A7A-93B3-65D53F98BD09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DD40560-759E-4A7A-93B3-65D53F98BD09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DD40560-759E-4A7A-93B3-65D53F98BD09}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A2DA5DF-80FC-461A-A768-2427E98A8DC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A2DA5DF-80FC-461A-A768-2427E98A8DC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A2DA5DF-80FC-461A-A768-2427E98A8DC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A2DA5DF-80FC-461A-A768-2427E98A8DC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEA2DE90-A498-4860-9E9A-46440EA66C1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEA2DE90-A498-4860-9E9A-46440EA66C1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEA2DE90-A498-4860-9E9A-46440EA66C1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEA2DE90-A498-4860-9E9A-46440EA66C1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8C69C4B-5FB8-4A06-A7B3-81B495DF7ECB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8C69C4B-5FB8-4A06-A7B3-81B495DF7ECB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8C69C4B-5FB8-4A06-A7B3-81B495DF7ECB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8C69C4B-5FB8-4A06-A7B3-81B495DF7ECB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7426C0EE-A10D-400E-B043-BD2D8386116F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7426C0EE-A10D-400E-B043-BD2D8386116F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7426C0EE-A10D-400E-B043-BD2D8386116F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7426C0EE-A10D-400E-B043-BD2D8386116F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" standalone="yes"?>
+<ConfigSettings xmlns="AlamsConfiguration">
+  <SiteAddress>http://http://103.224.241.223:82/api/</SiteAddress>
+</ConfigSettings>
+

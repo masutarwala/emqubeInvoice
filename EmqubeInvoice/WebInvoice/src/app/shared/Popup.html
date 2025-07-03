@@ -1,0 +1,33 @@
+﻿<div id="modal-dialog" class="modal-dialog" role="document" style="margin-top:6%; width:300px;">
+    <div>
+
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+        <div id="MandatoryMessage" data-ng-if="MandatoryMessage.length > 0" value="MandatoryMessage" class="alert alert-danger alert-msg-container">
+            <ul class="disableBullet center-text">
+                <li data-ng-repeat="i in MandatoryMessage track by $index" style="margin-top:6px;"> {{i}}</li>
+            </ul>
+        </div>
+
+        <div>
+            <div id="SuccessMessage" data-ng-if="SuccessMessage.length > 0" value="SuccessMessage" class="alert alert-success alert-msg-container">
+                <ul class="disableBullet center-text">
+                    <li data-ng-repeat="i in SuccessMessage track by $index" style="margin-top:6px;"> {{i}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(window).off().on('shown.bs.modal', function () {
+        if ($('#newmessageModal').hasClass('in')) {
+            if ($('#SuccessMessage').text() != "" && $('#SuccessMessage').text() != null) {
+               
+                setTimeout(function () {
+                    debugger;
+                    $('#newmessageModal').modal('hide');
+                }, 1000);
+            }
+        }
+    });
+</script>
