@@ -992,7 +992,9 @@ namespace EmqubeInvoice.BL
 
                         }
                         FileStream fs = null;
-                        FileName = FilePath + "\\Documents\\Quote\\" + InvoiceItem.QuoteNumber + InvoiceItem.QuoteRevNumber + "-" + InvoiceItem.CustomerName.Split(' ')[0] + "-" + InvoiceItem.DivisionName + "-" + ((Double)InvoiceItem.InvoiceTotal).ToString("##,#.00", formatInfo) + InvoiceItem.CurrencySymbol + ".pdf";
+                        string directoryPath = FilePath + "\\Documents\\Quote\\";
+                        Directory.CreateDirectory(directoryPath);
+                        FileName = directoryPath + InvoiceItem.QuoteNumber + InvoiceItem.QuoteRevNumber + "-" + InvoiceItem.CustomerName.Split(' ')[0] + "-" + InvoiceItem.DivisionName + "-" + ((Double)InvoiceItem.InvoiceTotal).ToString("##,#.00", formatInfo) + InvoiceItem.CurrencySymbol + ".pdf";
                         fs = new FileStream(FileName, FileMode.Create, FileAccess.Write, FileShare.None);
                         PdfWriter writer = PdfWriter.GetInstance(document, fs);
                         document.Open();
@@ -1521,7 +1523,10 @@ namespace EmqubeInvoice.BL
 
                         }
                         FileStream fs = null;
-                        FileName = FilePath + "\\Documents\\Invoice\\" + InvoiceItem.InvoiceNumber + "-"+ InvoiceItem.CustomerName.Split(' ')[0] + "-" + InvoiceItem.DivisionName +"-" + ((Double)InvoiceItem.InvoiceTotal).ToString("##,#.00", formatInfo) + InvoiceItem.CurrencySymbol + ".pdf";
+                        string directoryPath = FilePath + "\\Documents\\Invoice\\";
+                        Directory.CreateDirectory(directoryPath);
+
+                        FileName = directoryPath + InvoiceItem.InvoiceNumber + "-"+ InvoiceItem.CustomerName.Split(' ')[0] + "-" + InvoiceItem.DivisionName +"-" + ((Double)InvoiceItem.InvoiceTotal).ToString("##,#.00", formatInfo) + InvoiceItem.CurrencySymbol + ".pdf";
                         if ((System.IO.File.Exists(FileName)))
                         {
                             System.IO.File.Delete(FileName);

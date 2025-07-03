@@ -12,9 +12,9 @@ import { Observable }   from 'rxjs/Observable';
 @Injectable()
 export class HTTPService {
 
-  //public baseURL: string = "http://localhost:41728/";
+  public baseURL: string = "http://localhost:41728/";
   //public baseURL: string = "http://110.173.188.59:82/api/";
-  public baseURL: string = "http://invoice.emqube.net/api/";
+  //public baseURL: string = "http://invoice.emqube.net/api/";
   constructor(private _http: Http) {
 
   }
