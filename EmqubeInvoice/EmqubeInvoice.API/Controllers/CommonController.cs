@@ -67,6 +67,56 @@ namespace EmqubeInvoice.API.Controllers
             return result;
         }
 
+
+        /// <summary>
+        /// get logged in user details
+        /// </summary>
+        /// <param name="LoginModelCdb"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public RLoginCdb GetLoginCDB([FromBody] LoginModelCdb loginModel)
+        {
+            InvoiceMessage message = null;
+            var result = new RLoginCdb();
+            try
+            {
+                var commonService = new EmqubeCommonService();
+                result.Login = commonService.LoginCdb(loginModel);
+                if (result.Login == null)
+                {
+                    var error = commonService.GetMessage(1);
+                    message = new InvoiceMessage()
+                    {
+                        Code = error.MsgId,
+                        MessageTypeValue = error.MessageTypeValue,
+                        Text = error.ErrorMessageText
+                    };
+                }
+                else if (result.Login.IsActive == false)
+                {
+                    var error = commonService.GetMessage(2);
+                    message = new InvoiceMessage()
+                    {
+                        Code = error.MsgId,
+                        MessageTypeValue = error.MessageTypeValue,
+                        Text = error.ErrorMessageText
+                    };
+                }
+
+            }
+            catch (Exception ex)
+            {
+                result.Login = null;
+                message = new InvoiceMessage();
+                message.Code = 0;
+                message.Text = ex.Message;
+                message.MessageTypeValue = 2;
+                ErrorLoging.LogErrorInLogFile(ex);
+            }
+            result.Error = message;
+            return result;
+        }
+
         /// <summary>
         /// get state list
         /// </summary>

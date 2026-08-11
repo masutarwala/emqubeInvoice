@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="33ef7b38334e40619130f15ff3d3c0bd" Name="Diagram1">
+      <Diagram DiagramId="33ef7b38334e40619130f15ff3d3c0bd" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="VATXInvoiceModel.Address" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
         <EntityTypeShape EntityType="VATXInvoiceModel.MenuItem" Width="1.5" PointX="0.75" PointY="11.25" IsExpanded="true" />
         <EntityTypeShape EntityType="VATXInvoiceModel.MenuRole" Width="1.5" PointX="7.5" PointY="8.875" IsExpanded="true" />

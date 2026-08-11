@@ -242,6 +242,16 @@ namespace emQubeLibrary
             return profile;
         }
 
+        public GetLoginDetailsCdb_Result LoginCdb(LoginModelCdb loginModel)
+        {
+            GetLoginDetailsCdb_Result profile = null;
+            using (_context = new VATXInvoiceEntities())
+            {
+                profile = _context.GetLoginDetailsCdb(loginModel.UserName, loginModel.IPAddress).FirstOrDefault();
+            }
+            return profile;
+        }
+
         /// <summary>
         /// get profile details
         /// </summary>

@@ -20,8 +20,8 @@ namespace emQubeLibrary
             this.Messages = new HashSet<Message>();
             this.SiteUserActivityLogs = new HashSet<SiteUserActivityLog>();
             this.Templates = new HashSet<Template>();
-            this.Profiles = new HashSet<Profile>();
             this.MenuRoles = new HashSet<MenuRole>();
+            this.Profiles = new HashSet<Profile>();
         }
     
         public short ParameterId { get; set; }
@@ -39,8 +39,8 @@ namespace emQubeLibrary
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Template> Templates { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Profile> Profiles { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MenuRole> MenuRoles { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Profile> Profiles { get; set; }
     }
 }

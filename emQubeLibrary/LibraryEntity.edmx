@@ -121,6 +121,7 @@
           <Property Name="Password" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="RoleId" Type="tinyint" Nullable="false" />
           <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="SiteAccess" Type="bit" />
         </EntityType>
         <EntityType Name="SiteUserActivity">
           <Key>
@@ -415,6 +416,10 @@
           <Parameter Name="Password" Type="varchar" Mode="In" />
           <Parameter Name="IPAddress" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="GetLoginDetailsCdb" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="IPAddress" Type="varchar" Mode="In" />
+        </Function>
         <Function Name="GetMessage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="MsgId" Type="int" Mode="In" />
         </Function>
@@ -618,6 +623,7 @@
           <NavigationProperty Name="SiteUserActivityLogs" Relationship="Self.FK_SiteUserActivityLog_SiteUser" FromRole="SiteUser" ToRole="SiteUserActivityLog" />
           <NavigationProperty Name="Role" Relationship="VATXInvoiceModel.FK_SiteUser_Role" FromRole="SiteUser" ToRole="Role" />
           <NavigationProperty Name="Profile" Relationship="VATXInvoiceModel.FK_SiteUser_Profile" FromRole="SiteUser" ToRole="Profile" />
+          <Property Name="SiteAccess" Type="Boolean" />
         </EntityType>
         <EntityType Name="SiteUserActivity">
           <Key>
@@ -893,6 +899,10 @@
             <End Role="Profile" EntitySet="Profiles" />
             <End Role="Template" EntitySet="Templates" />
           </AssociationSet>
+          <FunctionImport Name="GetLoginDetailsCdb" ReturnType="Collection(VATXInvoiceModel.GetLoginDetailsCdb_Result)">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="IPAddress" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
         <EntityType Name="Country">
           <Key>
@@ -1156,6 +1166,32 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <ComplexType Name="GetLoginDetailsCdb_Result">
+          <Property Type="Int32" Name="ProfileId" Nullable="false" />
+          <Property Type="String" Name="FirstName" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="LastName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="150" />
+          <Property Type="String" Name="Phone" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="AddressId" Nullable="true" />
+          <Property Type="Int16" Name="UserTypeId" Nullable="false" />
+          <Property Type="Int32" Name="UserTypeValue" Nullable="false" />
+          <Property Type="String" Name="UserType" Nullable="false" MaxLength="300" />
+          <Property Type="Int32" Name="SiteUserId" Nullable="false" />
+          <Property Type="String" Name="UserName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Password" Nullable="false" MaxLength="150" />
+          <Property Type="Byte" Name="RoleId" Nullable="false" />
+          <Property Type="Boolean" Name="IsActive" Nullable="false" />
+          <Property Type="String" Name="RoleName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Address" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="CityName" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="StateId" Nullable="true" />
+          <Property Type="String" Name="Zipcode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StateName" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="FailedLoginAttemptCount" Nullable="true" />
+          <Property Type="DateTime" Name="FailedLoginAttemptDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="LastLogin" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="PasswodChanged" Nullable="true" Precision="23" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1234,6 +1270,7 @@
           <EntitySetMapping Name="SiteUsers">
             <EntityTypeMapping TypeName="VATXInvoiceModel.SiteUser">
               <MappingFragment StoreEntitySet="SiteUser">
+                <ScalarProperty Name="SiteAccess" ColumnName="SiteAccess" />
                 <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
                 <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
                 <ScalarProperty Name="UserName" ColumnName="UserName" />
@@ -1433,6 +1470,36 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="GetLoginDetailsCdb" FunctionName="VATXInvoiceModel.Store.GetLoginDetailsCdb">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="VATXInvoiceModel.GetLoginDetailsCdb_Result">
+                <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+                <ScalarProperty Name="UserTypeValue" ColumnName="UserTypeValue" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="SiteUserId" ColumnName="SiteUserId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="Zipcode" ColumnName="Zipcode" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+                <ScalarProperty Name="FailedLoginAttemptCount" ColumnName="FailedLoginAttemptCount" />
+                <ScalarProperty Name="FailedLoginAttemptDate" ColumnName="FailedLoginAttemptDate" />
+                <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+                <ScalarProperty Name="PasswodChanged" ColumnName="PasswodChanged" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

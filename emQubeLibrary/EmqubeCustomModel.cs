@@ -88,7 +88,13 @@ namespace emQubeLibrary
         public string IPAddress { get; set; }
     }
 
-  
+    public class LoginModelCdb
+    {
+        public string UserName { get; set; }
+        public string IPAddress { get; set; }
+    }
+
+
 
     public class MenuModel
     {

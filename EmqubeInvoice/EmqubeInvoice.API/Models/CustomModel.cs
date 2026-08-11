@@ -24,6 +24,13 @@ namespace WebApplication2.Models
         public InvoiceMessage Error { get; set; }
         public GetLoginDetails_Result Login { get; set; }
     }
+
+    public class RLoginCdb
+    {
+        public InvoiceMessage Error { get; set; }
+        public GetLoginDetailsCdb_Result Login { get; set; }
+    }
+
     public class RStateList
     {
         public InvoiceMessage Error { get; set; }

@@ -86,5 +86,18 @@ namespace emQubeLibrary
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetSiteUserMenu_Result>("GetSiteUserMenu", siteUserRoleIdParameter);
         }
+    
+        public virtual ObjectResult<GetLoginDetailsCdb_Result> GetLoginDetailsCdb(string userName, string iPAddress)
+        {
+            var userNameParameter = userName != null ?
+                new ObjectParameter("UserName", userName) :
+                new ObjectParameter("UserName", typeof(string));
+    
+            var iPAddressParameter = iPAddress != null ?
+                new ObjectParameter("IPAddress", iPAddress) :
+                new ObjectParameter("IPAddress", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetLoginDetailsCdb_Result>("GetLoginDetailsCdb", userNameParameter, iPAddressParameter);
+        }
     }
 }

@@ -28,7 +28,7 @@
                             <p class="login-details">
                                     <span class="login-time" *ngIf="userDetail == null || userDetail.LastLogin==null"> NA</span><br/>
                                 <span class="login-time pull-left" *ngIf="userDetail.LastLogin!=null"> {{userDetail.LastLogin|datex:'DD/MM/YYYY hh:mm a'}}</span>
-                                   <span><a class="btn btn-primary btn-xs" href="javascript:void(0)" (click)="logOff()">Logout</a></span>
+                                   <span><a class="btn btn-primary btn-xs" href="javascript:void(0)" (click)="logOutCDB()">Logout</a></span>
                                    <span><a class="btn btn-primary btn-xs" href="javascript:void(0)" (click)="ChangePassword()">ChangePassword</a></span>
                             </p>
 

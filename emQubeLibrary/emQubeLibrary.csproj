@@ -63,6 +63,9 @@
     </Compile>
     <Compile Include="EmqubeCustomModel.cs" />
     <Compile Include="DataHelper.cs" />
+    <Compile Include="GetLoginDetailsCdb_Result.cs">
+      <DependentUpon>LibraryEntity.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetLoginDetails_Result.cs">
       <DependentUpon>LibraryEntity.tt</DependentUpon>
     </Compile>

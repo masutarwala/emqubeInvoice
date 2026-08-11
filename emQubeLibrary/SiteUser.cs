@@ -27,6 +27,7 @@ namespace emQubeLibrary
         public string Password { get; set; }
         public byte RoleId { get; set; }
         public bool IsActive { get; set; }
+        public Nullable<bool> SiteAccess { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SiteUserActivity> SiteUserActivities { get; set; }

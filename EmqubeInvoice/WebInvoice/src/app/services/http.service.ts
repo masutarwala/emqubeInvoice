@@ -14,7 +14,19 @@ export class HTTPService {
 
   public baseURL: string = "http://localhost:41728/";
   //public baseURL: string = "http://110.173.188.59:82/api/";
-  //public baseURL: string = "http://invoice.emqube.net/api/";
+  // public baseURL: string = "http://invoice.emqube.net/api/";
+
+  // centralApiUrl: string = "https://centraldb-eekn.onrender.com/api";
+  // centralBaseUrl: string = "https://centraldb-frontend.onrender.com"; 
+
+  // centralApiUrl: string = "https://app.emqube.net:81/api";
+  // centralBaseUrl: string = "https://app.emqube.net:82"; 
+
+  centralApiUrl: string = "http://localhost:3001/api";
+   centralBaseUrl: string = "http://localhost:4201"; 
+
+  isCentralLogin: boolean = true;
+
   constructor(private _http: Http) {
 
   }

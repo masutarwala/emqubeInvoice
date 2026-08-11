@@ -5,6 +5,7 @@ import { MessageService } from '../common/message.service';
 import {Constants} from '../common/Constants';
 import { ToastsManager } from 'ng2-toastr/ng2-toastr';
 import * as moment from 'moment';
+import { Cookie } from "ng2-cookies/ng2-cookies";
 // import { unescape } from 'querystring';
 declare function unescape(s:string): string;
 @Component({
@@ -45,6 +46,23 @@ export class FullLayoutComponent implements OnInit {
   {
     localStorage.removeItem('userDetails');
     this._router.navigate(['login']);
+  }
+  
+   public logOutCDB() {
+    localStorage.clear();
+
+    let centralLogin = false;
+    const cookieValue = JSON.parse(Cookie.get("centralLogin")) || false;
+    if (this._httpService.isCentralLogin && cookieValue) {
+      centralLogin = cookieValue == true;
+    }
+    if (centralLogin) {
+      if (typeof window !== "undefined") {
+        window.location.href = this._httpService.centralBaseUrl;
+        return;
+      }
+    }
+    this._router.navigate(["/login"]);
   }
 
   ChangePassword(){
